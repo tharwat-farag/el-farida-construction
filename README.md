@@ -42,8 +42,27 @@
 
 ## Screenshots
 
-> Captured directly from the running **Next.js 15 Analytics Dashboard** backed by the real Gold layer snapshot exported from `ELFARIDA-DEMO`.  
-> *(Android mobile screenshots were not captured during this pass because no physical device or booted emulator was attached at capture time.)*
+### Mobile ERP — Bilingual Interface (English LTR & Arabic RTL)
+
+> Captured directly from the running **React Native Android Debug App** on a **Pixel 8 (API 35)** emulator connected to `ELFARIDA-DEMO`.
+
+| Screen | English (LTR) | Arabic (RTL) |
+| --- | :---: | :---: |
+| **Dashboard** | <img src="docs/assets/screenshots/mobile/mobile-dashboard-en.png" width="230" alt="Dashboard EN" /> | <img src="docs/assets/screenshots/mobile/mobile-dashboard-ar.png" width="230" alt="Dashboard AR" /> |
+| **Projects Portfolio** | <img src="docs/assets/screenshots/mobile/mobile-projects-en.png" width="230" alt="Projects EN" /> | <img src="docs/assets/screenshots/mobile/mobile-projects-ar.png" width="230" alt="Projects AR" /> |
+| **Finance & Accounting** | <img src="docs/assets/screenshots/mobile/mobile-finance-en.png" width="230" alt="Finance EN" /> | <img src="docs/assets/screenshots/mobile/mobile-finance-ar.png" width="230" alt="Finance AR" /> |
+| **Purchase Orders** | <img src="docs/assets/screenshots/mobile/mobile-procurement-en.png" width="230" alt="Purchase Orders EN" /> | <img src="docs/assets/screenshots/mobile/mobile-procurement-ar.png" width="230" alt="Purchase Orders AR" /> |
+| **Real Estate Units** | <img src="docs/assets/screenshots/mobile/mobile-real-estate-en.png" width="230" alt="Real Estate EN" /> | <img src="docs/assets/screenshots/mobile/mobile-real-estate-ar.png" width="230" alt="Real Estate AR" /> |
+
+**Additional Procurement & Commercial Workflows (English LTR)**
+
+| Quotations | Purchase Order Details | Receive Goods (GRN) |
+| :---: | :---: | :---: |
+| <img src="docs/assets/screenshots/mobile/mobile-quotations-en.png" width="220" alt="Quotations EN" /> | <img src="docs/assets/screenshots/mobile/mobile-po-details-en.png" width="220" alt="PO Details EN" /> | <img src="docs/assets/screenshots/mobile/mobile-receive-po-en.png" width="220" alt="Receive PO EN" /> |
+
+### Next.js 15 Analytics Dashboard (Read-Only Gold Layer)
+
+> Captured directly from the running **Next.js 15 Analytics Dashboard** backed by the real Gold layer snapshot exported from `ELFARIDA-DEMO`.
 
 | Executive Overview | Project Performance |
 | :---: | :---: |
