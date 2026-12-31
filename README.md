@@ -1,93 +1,164 @@
+<div align="center">
+
+![EL FARIDA CONSTRUCTION — SiteLedger Cover](docs/assets/cover.png)
+
 # EL FARIDA CONSTRUCTION — SiteLedger
 
-Integrated **Construction & Real Estate ERP** + **Analytics Data Platform** built for contracting and real estate development companies.
+**Bilingual Construction & Real Estate ERP Platform with an Isolated Medallion Data Engineering Pipeline and Executive Analytics Dashboard**
 
-- **Mobile ERP (`/`):** React Native CLI 0.89.1, React 19.3, TypeScript, React Navigation 7, Zustand 5, Keychain, bilingual **Arabic/English (RTL/LTR)**, Navy + Teal enterprise theme.
-- **Backend API (`backend/`):** FastAPI, SQLAlchemy 2, Alembic (`0001`–`0016`), PostgreSQL 16, Argon2id + JWT refresh rotation, multi-company RBAC & strict tenant isolation, RTL Arabic/English PDF generation.
-- **Data Engineering Platform (`data_platform/`):** Read-only extraction from operational PostgreSQL → **Bronze** JSONL snapshots → **Silver** cleaned tables → **Gold** dimensional star schema (`dim_*`, `fact_*`) in an isolated analytics warehouse + automated data-quality checks.
-- **Analytics Dashboard (`dashboard/`):** Read-only **Next.js 15 (App Router + TypeScript)** executive dashboard consuming only the Gold layer snapshot (`dashboard/src/data/gold_snapshot.json`).
+[![React Native](https://img.shields.io/badge/React_Native-0.89.1-61DAFB?style=flat-square&logo=react&logoColor=white)](https://reactnative.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-Python_3.13-009688?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16_(Local_%2F_Neon)-4169E1?style=flat-square&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+[![Next.js](https://img.shields.io/badge/Next.js-15_App_Router-000000?style=flat-square&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
+[![Docker](https://img.shields.io/badge/Docker-Production_Hardened-2496ED?style=flat-square&logo=docker&logoColor=white)](https://www.docker.com/)
+[![Alembic](https://img.shields.io/badge/Alembic-0001–0016-19B5A5?style=flat-square)](https://alembic.sqlalchemy.org/)
+
+[Architecture](#system-architecture) · [Screenshots](#screenshots) · [Modules](#implemented-modules) · [Data Platform](#data-engineering-architecture) · [Security](#security--multi-tenant-design) · [Quickstart](#local-setup)
+
+</div>
 
 ---
 
-## Architecture
+## Overview
 
-```mermaid
-flowchart LR
-  Mobile["React Native Mobile ERP\n(Android / iOS, EN + AR RTL)"]
-  API["FastAPI Backend\n(Auth, RBAC, ERP, PDF)"]
-  PG[("PostgreSQL 16\nOperational DB (elfarida_db)")]
-  Nginx["Nginx Reverse Proxy\n(HTTPS / TLS)"]
+**EL FARIDA CONSTRUCTION (SiteLedger)** is a production-oriented, multi-company, multi-currency **Construction Contracting & Real Estate Development ERP** built to replace disconnected spreadsheets with one unified operational and analytical platform.
 
-  Bronze["Bronze Layer\n(JSONL Snapshots)"]
-  Silver["Silver Layer\n(Typed & Cleaned)"]
-  Gold["Gold Layer\n(Star Schema: dim_* / fact_*)"]
-  Dash["Next.js Analytics Dashboard\n(Read-Only Gold Snapshot)"]
+- **Operational ERP:** Bilingual (**Arabic / English**, **RTL / LTR**) React Native mobile app connected to a secure FastAPI + PostgreSQL 16 backend covering the full construction lifecycle—from customers, BOQ estimation, and procurement to site execution, property sales, and double-entry accounting.
+- **Analytical Platform:** Strictly separated **Bronze → Silver → Gold** data pipeline reading PostgreSQL via `SET TRANSACTION READ ONLY` into an isolated dimensional star schema, surfaced through a read-only **Next.js 15** executive dashboard.
 
-  Mobile --> Nginx --> API --> PG
-  PG -- "SET TRANSACTION READ ONLY" --> Bronze --> Silver --> Gold --> Dash
-```
+---
 
-> Operational PostgreSQL workloads are strictly separated from analytical workloads. The pipeline never writes to `elfarida_db`.
+## Key Highlights
+
+- **85 reachable mobile stack screens** with centralized navigation (`AppHeader` auto-back), live KPI dashboard, explicit error/retry states, and Keychain token storage.
+- **117 normalized PostgreSQL 16 tables**, `511` foreign keys, `413` indexes, `8` immutability/integrity triggers, and `16` verified Alembic migrations (`0001`–`0016`).
+- **End-to-end Material-to-Cost workflow:** Material Request → Approval/Return/Reject → Convert to PO → PO Approval → Partial/Full Receive Goods (GRN) → Material Issue → Project Material Cost Summary.
+- **Double-entry Finance & Accounting:** Balanced multi-line journal entries, reversed-entry netting, direction-filtered payment allocation, AR/AP, budgets, and **Arabic RTL / English LTR PDF exports** with native Android file sharing.
+- **Isolated Medallion Data Platform:** Read-only extraction into Bronze JSONL → Silver cleaned tables → Gold star schema (`dim_*` / `fact_*`) with automated Data Quality verification (`Trial Balance` & `Balance Sheet` equation checks).
+- **Cloud-ready PostgreSQL deployment:** Tested against **Neon PostgreSQL 16** using pooled runtime connections (`-pooler` + `prepare_threshold=None`) and direct unpooled migrations (`MIGRATION_DATABASE_URL`).
+
+---
+
+## Screenshots
+
+> Captured directly from the running **Next.js 15 Analytics Dashboard** backed by the real Gold layer snapshot exported from `ELFARIDA-DEMO`.  
+> *(Android mobile screenshots were not captured during this pass because no physical device or booted emulator was attached at capture time.)*
+
+| Executive Overview | Project Performance |
+| :---: | :---: |
+| ![Executive Overview](docs/assets/screenshots/dashboard-overview.png) | ![Project Performance](docs/assets/screenshots/dashboard-projects.png) |
+
+| Budget vs Actual Spend | Procurement & Materials |
+| :---: | :---: |
+| ![Budget vs Actual](docs/assets/screenshots/dashboard-budget-vs-actual.png) | ![Procurement & Materials](docs/assets/screenshots/dashboard-procurement.png) |
+
+| Finance Summary & Bilingual Trial Balance |
+| :---: |
+| ![Finance Summary](docs/assets/screenshots/dashboard-finance.png) |
+
+---
+
+## System Architecture
+
+![EL FARIDA CONSTRUCTION System Architecture](docs/assets/architecture.png)
+
+> Editable Mermaid source: [`docs/ARCHITECTURE_DIAGRAM.md`](docs/ARCHITECTURE_DIAGRAM.md) · Deep dive: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
+
+Operational ERP workloads (read/write OLTP) and analytical workloads (read-only OLAP) are **strictly separated**. The data platform connects with `SET TRANSACTION READ ONLY` and **never writes back** to PostgreSQL.
 
 ---
 
 ## Implemented Modules
 
-| Module | Key Capabilities |
+| Module | Implemented Capabilities |
 | --- | --- |
-| **Auth, Multi-Company & RBAC** | Argon2id, JWT access/refresh rotation, lockout, company switcher, role/permission sync with PostgreSQL advisory lock (`ON CONFLICT DO NOTHING`) |
-| **Customers & Projects** | CRUD, archive/restore, status history, project members, concurrency-safe numbering |
-| **BOQ & Cost Estimation** | Sections/items, Decimal calculation engine, revisions, templates, EN/AR RTL PDF export |
-| **Materials, Suppliers & Inventory** | Weighted Average Cost (WAC), locking, reversal uniqueness (`0014`), atomic multi-line GRN |
-| **Procurement & Material-to-Cost** | Material Requests (`0015`), approval/return/reject workflow, PO/GRN conversion (`0016`), Purchase Orders (list/details/approve/cancel), **Receive PO (GRN)** mobile workflow (partial & full receiving gated by `inventory.receive`), Goods Receipts list, Project Material Cost Summary |
-| **Quotations & Contracts** | Revisions, approvals, contracts, amendments, payment schedules, EN/AR RTL PDF export |
-| **Site Execution** | Sites, tasks, daily reports, workforce, attendance, equipment, inspections, HSE, milestones |
-| **Real Estate Development** | Buildings, floors, units, reservations (with cancel & convert-to-sale), sales, handovers |
-| **Finance & Accounting** | COA, periods, balanced multi-line journals, AR/AP, payments (direction filtering), expenses, budgets, Trial Balance & Financial Statements (AR/EN PDF + native Android file share) |
-| **Data Platform (`data_platform/`)** | Bronze/Silver/Gold ETL, star schema, automated DQ checks (balanced TB & BS equation) |
-| **Analytics Dashboard (`dashboard/`)** | Executive Overview, Project Performance, Budget vs Actual, Procurement & Materials, Finance Summary |
+| **Auth, Multi-Company & RBAC** | Argon2id password hashing, JWT access/refresh rotation, account lockout, multi-company switcher, invitations, role assignment, concurrent-safe permission sync (`ON CONFLICT` + advisory lock) |
+| **Customers & Projects** | Full CRUD, archive/restore, status history, project members, contracting & development activities, concurrency-safe numbering |
+| **BOQ & Cost Estimation** | Sections & items, Decimal calculation engine (markup vs gross margin), revisions, reusable templates, EN/AR RTL PDF export |
+| **Materials, Suppliers & Inventory** | Company-scoped catalog, supplier price history, warehouses, Weighted Average Cost (WAC), locking & reversal uniqueness (`0014`), atomic multi-line GRN |
+| **Procurement & Material-to-Cost** | Material Requests (`0015`), submit/approve/return/reject workflow, Convert MR→PO (`0016`), Purchase Orders (list/details/approve/cancel), **Receive PO (GRN)** mobile workflow (partial & full receiving gated by `inventory.receive`), Goods Receipts list, Project Material Cost Summary |
+| **Quotations & Contracts** | Quotations with items/revisions/approvals/preview, contracts, amendments, payment schedules, EN/AR RTL PDF export |
+| **Site Execution** | Sites, tasks, daily reports, workforce, equipment, inspections, HSE records, milestones (read-only mobile views with explicit error/retry states) |
+| **Real Estate Development** | Property units, availability view, reservations (create/cancel/convert-to-sale), sales, handovers with completion action (bilingual EN/AR forms) |
+| **Finance & Accounting** | Chart of Accounts, accounting periods, balanced multi-line journals, AR/AP, payments (direction filtering), expenses, budgets, cost centers, cash/bank accounts, Trial Balance & Financial Statements (EN/AR RTL PDF + native Android share) |
+| **Diagnostics & Observability** | Offline client error capture with correlation IDs, structured JSON backend logs (`X-Request-ID`), `/health` & `/health/ready` probes |
 
 ---
 
-## Repository Structure
+## Technology Stack by Layer
 
-```text
-ElFaridaConstruction/
-├── src/                  # React Native mobile application (TypeScript)
-├── android/ & ios/       # Native mobile projects
-├── __tests__/            # Jest mobile unit & regression tests
-├── backend/              # FastAPI app, SQLAlchemy models, Alembic 0001–0016, pytest
-├── data_platform/        # Read-only PostgreSQL → Bronze/Silver/Gold ETL + tests
-├── dashboard/            # Next.js 15 read-only analytics dashboard
-├── infrastructure/       # Nginx HTTPS config & production env templates
-├── docs/                 # Roadmap, deployment, backup, rollback & demo guides
-├── docker-compose.yml      # Local development stack (backend :8001, postgres :5432)
-├── docker-compose.prod.yml # Self-hosted production stack (non-root appuser & uploads-init)
-└── docker-compose.neon.yml # Managed Neon PostgreSQL 16 production stack (pooled runtime + direct migrate)
-```
+| Layer | Technologies |
+| --- | --- |
+| **Mobile ERP** | React Native CLI `0.89.1`, React `19.3`, TypeScript `6.0`, React Navigation `7`, Zustand `5`, AsyncStorage, `react-native-keychain`, `react-native-blob-util`, `react-native-share`, Ionicons |
+| **Backend API** | FastAPI, Python `3.13`, SQLAlchemy `2`, Pydantic v2, Alembic `0001`–`0016`, `psycopg` v3, ReportLab, `arabic-reshaper`, `python-bidi`, Argon2id |
+| **Database** | PostgreSQL `16` (local Docker & managed **Neon PostgreSQL 16** with `sslmode=require`) |
+| **Data Engineering** | Python ETL (`data_platform/pipeline.py`), Bronze JSONL snapshots, Silver/Gold isolated SQLite warehouse (`dim_*` / `fact_*`), automated Data Quality checks |
+| **Analytics Dashboard** | Next.js `15` (App Router), React `19`, TypeScript `5.7`, read-only Gold JSON snapshot |
+| **Infrastructure & CI** | Docker, Docker Compose (`dev`, `prod`, `neon`), Nginx HTTPS/TLS reverse proxy, GitHub Actions (`backend-ci.yml`) |
 
 ---
 
-## Quickstart (Local Development)
+## Data Engineering Architecture
 
-### 1. Start Backend & PostgreSQL
+Located in [`data_platform/`](data_platform/), the pipeline keeps analytical compute completely off the operational database:
+
+1. **Extract (Read-Only):** Queries `17` core ERP tables from PostgreSQL inside `SET TRANSACTION READ ONLY`.
+2. **Bronze (`data_platform/bronze/*.jsonl`):** Immutable raw table snapshots (git-ignored).
+3. **Silver (`silver_*`):** Deduplicated, typed, and normalized tables inside `data_platform/warehouse/siteledger_analytics.db` (git-ignored).
+4. **Gold (`dim_*`, `fact_*`):** Dimensional star schema powering project finance, budget vs actual, procurement fulfillment, inventory movements, and general ledger summaries.
+5. **Data Quality Gate:** Automated checks confirm zero null keys, balanced Trial Balance (`DR = CR`), and valid Balance Sheet equation (`Assets = Liabilities + Equity + Net Income`).
+6. **Export:** Outputs `dashboard/src/data/gold_snapshot.json` consumed read-only by the Next.js dashboard (zero direct PostgreSQL credentials in the frontend).
+
+---
+
+## Security & Multi-Tenant Design
+
+- **Authentication & Sessions:** Argon2id password hashing, short-lived JWT access tokens, refresh token rotation, account lockout, and secure mobile storage via `react-native-keychain`.
+- **Tenant Isolation:** Composite company-scoped foreign keys in PostgreSQL and mandatory `X-Company-Id` enforcement on all tenant-scoped API routes.
+- **RBAC Enforcement:** Backend permission matrix enforced per endpoint and mirrored in mobile UI visibility (`FinanceScreen`, `DashboardScreen`, `PurchaseOrderDetailsScreen`, etc.).
+- **Financial Immutability:** Database triggers prevent destructive updates/deletes on `audit_logs` and `financial_transactions`; corrections use reversal entries.
+- **Container Hardening:** Non-root `appuser` (`999:999`), read-only container filesystem with `tmpfs: /tmp`, `no-new-privileges:true`, Nginx TLS 1.2/1.3 + HSTS, and git-ignored secrets/keystores.
+
+---
+
+## Verified Testing & Validation Results
+
+| Layer | Command | Actual Result |
+| --- | --- | --- |
+| **Mobile TypeScript** | `npx.cmd tsc --noEmit` | **PASS** — `0` errors |
+| **Mobile ESLint** | `npx.cmd eslint src __tests__` | **PASS** — `0` errors, `0` warnings |
+| **Mobile Jest Suite** | `npm.cmd test -- --watchAll=false --testTimeout=15000` | **PASS** — `19/19` suites, `40/40` tests |
+| **Android Debug Build** | `android\gradlew.bat assembleDebug --no-daemon` | **PASS** — `BUILD SUCCESSFUL` |
+| **Backend Pytest Suite** | `backend\.venv\Scripts\python.exe -m pytest -q` | **PASS** — `73` passed, `8` skipped (PG-only), `0` failed |
+| **Data Platform Pipeline** | `pytest data_platform/test_pipeline.py -v` + live run | **PASS** — `1` passed + `DATA QUALITY: PASS` |
+| **Next.js Dashboard** | `npm.cmd --prefix dashboard run lint && build` | **PASS** — `0` TS errors, static prerender (`106 kB` First Load JS) |
+| **Neon Staging Stack** | `docker-compose.neon.yml` (Phases 1–4) | **PASS** — PG `16.16` restored (`117` tables), `12/12` endpoints `HTTP 200`, `0` errors |
+
+---
+
+## Local Setup
+
+> On Windows PowerShell, use `npm.cmd` and `npx.cmd` if script execution policy blocks `.ps1` shims.
+
+### 1. Backend & PostgreSQL (Local Docker)
+
 ```bash
-cp backend/.env.example backend/.env  # configure POSTGRES/DATABASE_URL and SECRET_KEY
+cp backend/.env.example backend/.env
 docker-compose up -d
-```
-For managed **Neon PostgreSQL 16** staging/production deployments (pooled runtime `DATABASE_URL` + direct `MIGRATION_DATABASE_URL` with `sslmode=require`):
-```bash
-cp infrastructure/env/.env.production.example .env.production  # populate real secrets on host
-docker-compose -f docker-compose.neon.yml --env-file .env.production --profile migrate run --rm migrate
-docker-compose -f docker-compose.neon.yml --env-file .env.production up -d
-```
-Health check:
-```bash
 curl http://127.0.0.1:8001/health/ready
 ```
 
-### 2. Run Mobile App (Android)
-> On Windows PowerShell, use `npm.cmd` / `npx.cmd`.
+For managed **Neon PostgreSQL 16** deployments (pooled runtime `DATABASE_URL` + direct unpooled `MIGRATION_DATABASE_URL`, both with `sslmode=require`):
+
+```bash
+cp infrastructure/env/.env.production.example .env.production
+docker-compose -f docker-compose.neon.yml --env-file .env.production --profile migrate run --rm migrate
+docker-compose -f docker-compose.neon.yml --env-file .env.production up -d
+```
+
+### 2. React Native Mobile App (Android)
+
 ```bash
 npm.cmd install
 adb reverse tcp:8001 tcp:8001
@@ -96,16 +167,14 @@ npm.cmd start
 npm.cmd run android
 ```
 
-### 3. Run Data Engineering Pipeline (Read-Only)
+### 3. Data Engineering Pipeline (Read-Only)
+
 ```bash
 PYTHONPATH=. backend/.venv/Scripts/python.exe -m data_platform.pipeline
 ```
-Outputs:
-- `data_platform/bronze/*.jsonl` (git-ignored)
-- `data_platform/warehouse/siteledger_analytics.db` (git-ignored)
-- `dashboard/src/data/gold_snapshot.json`
 
-### 4. Run Next.js Analytics Dashboard
+### 4. Next.js Analytics Dashboard
+
 ```bash
 cd dashboard
 npm.cmd install
@@ -114,32 +183,35 @@ npm.cmd run dev   # http://localhost:3000
 
 ---
 
-## Demo Data
+## Environment Configuration
 
-Demo company code: `ELFARIDA-DEMO`  
-See [`docs/DEMO_DATA_GUIDE.md`](docs/DEMO_DATA_GUIDE.md) for demo account emails and testing workflows. Never commit real credentials or `.env` files.
+| File | Purpose |
+| --- | --- |
+| `backend/.env.example` | Local development FastAPI & PostgreSQL settings |
+| `infrastructure/env/.env.staging.example` | Staging deployment template |
+| `infrastructure/env/.env.production.example` | Production template (Neon pooled `DATABASE_URL`, direct `MIGRATION_DATABASE_URL`, `DB_POOL_SIZE=5`, `DB_MAX_OVERFLOW=5`) |
 
----
-
-## Verified Test Summary
-
-| Layer | Command | Result |
-| --- | --- | --- |
-| Mobile TypeScript | `npx.cmd tsc --noEmit` | 0 errors |
-| Mobile ESLint | `npm.cmd run lint` | 0 errors, 0 warnings |
-| Mobile Jest | `npm.cmd test -- --watchAll=false --testTimeout=15000` | 19/19 suites, 40/40 tests passed |
-| Backend Pytest | `backend\.venv\Scripts\python.exe -m pytest -q` | 73 passed, 8 skipped (PG-only), 0 failed |
-| Neon Deployment | `docker-compose.neon.yml` (Phases 1–4) | PG 16.16 restored, `12/12` staging endpoints `HTTP 200`, 0 errors |
-| Data Platform | `pytest data_platform/test_pipeline.py -v` | 1 passed + live `DATA QUALITY: PASS` |
-| Live DB Revision | `elfarida_db` | `0016_mr_po_conversion` (`117` tables) |
+All populated `.env*` files, database dumps (`backups/`), and `android/app/debug.keystore` are git-ignored.
 
 ---
 
 ## Documentation
 
-- [`docs/PROJECT_ROADMAP.md`](docs/PROJECT_ROADMAP.md) — Final 2-Day Completion Sprint status
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — System architecture details
+- [`docs/ARCHITECTURE_DIAGRAM.md`](docs/ARCHITECTURE_DIAGRAM.md) — Editable Mermaid architecture source
+- [`docs/DATABASE_SCHEMA.md`](docs/DATABASE_SCHEMA.md) — Relational schema overview
+- [`docs/RBAC_PERMISSION_MATRIX.md`](docs/RBAC_PERMISSION_MATRIX.md) — Role & permission matrix
+- [`docs/DEMO_DATA_GUIDE.md`](docs/DEMO_DATA_GUIDE.md) — `ELFARIDA-DEMO` seeding & demo guide
 - [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) — Production deployment & Nginx HTTPS guide
-- [`docs/ENVIRONMENTS.md`](docs/ENVIRONMENTS.md) — Dev / Staging / Production configuration
-- [`docs/DATABASE_BACKUP.md`](docs/DATABASE_BACKUP.md) — Backup & restore procedures
-- [`docs/ROLLBACK.md`](docs/ROLLBACK.md) — Rollback checklist
-- [`docs/DEMO_DATA_GUIDE.md`](docs/DEMO_DATA_GUIDE.md) — `ELFARIDA-DEMO` guide
+- [`docs/DATABASE_BACKUP.md`](docs/DATABASE_BACKUP.md) — Backup, retention & non-destructive restore verification
+- [`docs/ROLLBACK.md`](docs/ROLLBACK.md) — Incident rollback checklist
+- [`docs/PROJECT_ROADMAP.md`](docs/PROJECT_ROADMAP.md) — Sprint status & completed milestones
+
+---
+
+## Project Status & Deployment Notes
+
+- **Mobile ERP & Backend API:** Complete and verified locally (`main` at Alembic revision `0016_mr_po_conversion`).
+- **Neon PostgreSQL 16:** Backup restored and staging-verified (`117` tables, `511` FKs, `413` indexes, `8` triggers, `3` functions).
+- **Analytics Platform & Dashboard:** Operational end-to-end with verified read-only Gold snapshot.
+- **Public VPS Deployment:** Deferred until a VPS host, domain, and TLS certificates are provisioned. Release builds in `src/services/api/apiConfig.ts` intentionally fail closed (`''`) until the public HTTPS API URL is configured.
