@@ -1,0 +1,300 @@
+{
+  "exported_at": "2026-12-31T17:06:07.553624+00:00",
+  "refresh_mode": "periodic_snapshot",
+  "source": "data_platform/warehouse/siteledger_analytics.db (read-only export)",
+  "individual_checks_persisted": false,
+  "summary": {
+    "total_runs": 5,
+    "successful_runs": 5,
+    "failed_runs": 0,
+    "latest_run": {
+      "run_id": "bb245877-981b-4d3e-b5fe-065c8578ca3a",
+      "started_at": "2026-12-31T16:01:25.531755+00:00",
+      "finished_at": "2026-12-31T16:01:25.691307+00:00",
+      "duration_ms": 159.6,
+      "mode": "full",
+      "company_filter": "ELFARIDA-DEMO",
+      "status": "success",
+      "dq_passed": true,
+      "bronze_dataset_count": 0,
+      "silver_table_count": 18,
+      "gold_table_count": 10,
+      "rejected_count": 0,
+      "error_message": null,
+      "has_dq_summary": true
+    },
+    "last_successful_run": {
+      "run_id": "bb245877-981b-4d3e-b5fe-065c8578ca3a",
+      "started_at": "2026-12-31T16:01:25.531755+00:00",
+      "finished_at": "2026-12-31T16:01:25.691307+00:00",
+      "duration_ms": 159.6,
+      "mode": "full",
+      "company_filter": "ELFARIDA-DEMO",
+      "status": "success",
+      "dq_passed": true,
+      "bronze_dataset_count": 0,
+      "silver_table_count": 18,
+      "gold_table_count": 10,
+      "rejected_count": 0,
+      "error_message": null,
+      "has_dq_summary": true
+    }
+  },
+  "medallion": {
+    "bronze": {
+      "source_run_id": "3c0fd46a-e576-438e-bab6-c17ece531346",
+      "dataset_count": 18,
+      "total_rows": 159,
+      "datasets": {
+        "companies": 5,
+        "customers": 31,
+        "projects": 9,
+        "contracts": 5,
+        "suppliers": 10,
+        "materials": 20,
+        "purchase_orders": 5,
+        "purchase_order_lines": 5,
+        "goods_receipts": 2,
+        "stock_movements": 16,
+        "customer_invoices": 4,
+        "supplier_bills": 3,
+        "budgets": 2,
+        "expenses": 3,
+        "payments": 6,
+        "chart_of_accounts": 18,
+        "journal_entries": 5,
+        "journal_lines": 10
+      }
+    },
+    "silver": {
+      "table_count": 18,
+      "total_rows": 159,
+      "rejected_count": 0,
+      "tables": {
+        "silver_companies": 5,
+        "silver_customers": 31,
+        "silver_projects": 9,
+        "silver_contracts": 5,
+        "silver_suppliers": 10,
+        "silver_materials": 20,
+        "silver_purchase_orders": 5,
+        "silver_purchase_order_lines": 5,
+        "silver_goods_receipts": 2,
+        "silver_stock_movements": 16,
+        "silver_customer_invoices": 4,
+        "silver_supplier_bills": 3,
+        "silver_budgets": 2,
+        "silver_expenses": 3,
+        "silver_payments": 6,
+        "silver_chart_of_accounts": 18,
+        "silver_journal_entries": 5,
+        "silver_journal_lines": 10
+      }
+    },
+    "gold": {
+      "dimension_count": 6,
+      "fact_count": 4,
+      "table_count": 10,
+      "total_rows": 127,
+      "tables": {
+        "dim_company": 5,
+        "dim_customer": 31,
+        "dim_project": 9,
+        "dim_supplier": 10,
+        "dim_material": 20,
+        "dim_date": 12,
+        "fact_project_finance": 9,
+        "fact_procurement_po": 5,
+        "fact_inventory_movements": 16,
+        "fact_journal_lines": 10
+      }
+    }
+  },
+  "dq_categories": [
+    {
+      "key": "core_non_empty",
+      "label_en": "Core Non-Empty Tables",
+      "label_ar": "\u0627\u0644\u062c\u062f\u0627\u0648\u0644 \u0627\u0644\u0623\u0633\u0627\u0633\u064a\u0629 \u063a\u064a\u0631 \u0641\u0627\u0631\u063a\u0629",
+      "expected_count": 9
+    },
+    {
+      "key": "keys_and_nulls",
+      "label_en": "Primary & Business Key Integrity",
+      "label_ar": "\u0633\u0644\u0627\u0645\u0629 \u0627\u0644\u0645\u0641\u0627\u062a\u064a\u062d \u0627\u0644\u0623\u0633\u0627\u0633\u064a\u0629 \u0648\u0627\u0644\u062a\u062c\u0627\u0631\u064a\u0629",
+      "expected_count": 28
+    },
+    {
+      "key": "referential_integrity",
+      "label_en": "Referential Integrity (FK)",
+      "label_ar": "\u0633\u0644\u0627\u0645\u0629 \u0627\u0644\u0639\u0644\u0627\u0642\u0627\u062a \u0627\u0644\u0645\u0631\u062c\u0639\u064a\u0629",
+      "expected_count": 13
+    },
+    {
+      "key": "reconciliation",
+      "label_en": "Source-to-Gold Reconciliation",
+      "label_ar": "\u0645\u0637\u0627\u0628\u0642\u0629 \u0627\u0644\u0645\u0635\u062f\u0631 \u0645\u0639 \u0637\u0628\u0642\u0629 Gold",
+      "expected_count": 1
+    },
+    {
+      "key": "freshness",
+      "label_en": "Data Freshness",
+      "label_ar": "\u062d\u062f\u0627\u062b\u0629 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a",
+      "expected_count": 1
+    },
+    {
+      "key": "sanity",
+      "label_en": "Journal Balance & Procurement Sanity",
+      "label_ar": "\u062a\u0648\u0627\u0632\u0646 \u0627\u0644\u0642\u064a\u0648\u062f \u0648\u0635\u062d\u0629 \u0627\u0644\u0645\u0634\u062a\u0631\u064a\u0627\u062a",
+      "expected_count": 2
+    }
+  ],
+  "latest_dq": {
+    "run_id": "bb245877-981b-4d3e-b5fe-065c8578ca3a",
+    "ok": true,
+    "total_checks": 54,
+    "passed_checks": 54,
+    "failed_checks": 0,
+    "errors": [],
+    "reconciliation": {
+      "ok": true,
+      "tolerance": "0.01",
+      "procurement": [
+        {
+          "company_id": "612cc19d-8924-4efb-a375-318762209720",
+          "currency_code": "EGP",
+          "bronze_total": "638750.0000",
+          "gold_total": "638750.0000",
+          "diff": "0.0000",
+          "ok": true
+        }
+      ],
+      "inventory": [
+        {
+          "company_id": "612cc19d-8924-4efb-a375-318762209720",
+          "currency_code": "EGP",
+          "bronze_cost": "2423834.0000",
+          "gold_cost": "2423834.0000",
+          "cost_diff": "0.0000",
+          "bronze_qty": "20483.0000",
+          "gold_qty": "20483.0000",
+          "qty_diff": "0.0000",
+          "ok": true
+        }
+      ],
+      "finance": [
+        {
+          "company_id": "612cc19d-8924-4efb-a375-318762209720",
+          "bronze_debit": "12962100.0000",
+          "gold_debit": "12962100.0000",
+          "debit_diff": "0.0000",
+          "bronze_credit": "12962100.0000",
+          "gold_credit": "12962100.0000",
+          "credit_diff": "0.0000",
+          "balance_diff": "0.0000",
+          "ok": true
+        }
+      ],
+      "mismatches": []
+    },
+    "freshness": {
+      "ok": true,
+      "max_age_hours": 24.0,
+      "latest_successful_run_at": "2026-12-31T15:59:10.926518+00:00",
+      "latest_run_age_hours": 0.037,
+      "oldest_bronze_age_hours": 0.084,
+      "missing_bronze_files": []
+    }
+  },
+  "execution_config": {
+    "execution_mode": "batch",
+    "incremental_supported": false,
+    "cdc_supported": false,
+    "ci_mode": "synthetic_tests_only",
+    "default_timeout_seconds": 300,
+    "default_max_retries": 1,
+    "stale_lock_seconds": 3600,
+    "automated_test_count": 26
+  },
+  "runs": [
+    {
+      "run_id": "bb245877-981b-4d3e-b5fe-065c8578ca3a",
+      "started_at": "2026-12-31T16:01:25.531755+00:00",
+      "finished_at": "2026-12-31T16:01:25.691307+00:00",
+      "duration_ms": 159.6,
+      "mode": "full",
+      "company_filter": "ELFARIDA-DEMO",
+      "status": "success",
+      "dq_passed": true,
+      "bronze_dataset_count": 0,
+      "silver_table_count": 18,
+      "gold_table_count": 10,
+      "rejected_count": 0,
+      "error_message": null,
+      "has_dq_summary": true
+    },
+    {
+      "run_id": "bf01a9fb-c42b-464b-b29f-e83065300cdb",
+      "started_at": "2026-12-31T15:59:10.799691+00:00",
+      "finished_at": "2026-12-31T15:59:10.926518+00:00",
+      "duration_ms": 126.8,
+      "mode": "full",
+      "company_filter": "ELFARIDA-DEMO",
+      "status": "success",
+      "dq_passed": true,
+      "bronze_dataset_count": 0,
+      "silver_table_count": 18,
+      "gold_table_count": 10,
+      "rejected_count": 0,
+      "error_message": null,
+      "has_dq_summary": true
+    },
+    {
+      "run_id": "3c0fd46a-e576-438e-bab6-c17ece531346",
+      "started_at": "2026-12-31T15:56:24.109653+00:00",
+      "finished_at": "2026-12-31T15:56:24.569471+00:00",
+      "duration_ms": 459.8,
+      "mode": "full",
+      "company_filter": "ELFARIDA-DEMO",
+      "status": "success",
+      "dq_passed": true,
+      "bronze_dataset_count": 18,
+      "silver_table_count": 18,
+      "gold_table_count": 10,
+      "rejected_count": 0,
+      "error_message": null,
+      "has_dq_summary": true
+    },
+    {
+      "run_id": "fc55ccc5-7fc0-410d-a986-dc4ef6105508",
+      "started_at": "2026-12-31T15:54:00.667221+00:00",
+      "finished_at": "2026-12-31T15:54:00.698752+00:00",
+      "duration_ms": 31.5,
+      "mode": "full",
+      "company_filter": "ELFARIDA-DEMO",
+      "status": "success",
+      "dq_passed": true,
+      "bronze_dataset_count": 0,
+      "silver_table_count": 18,
+      "gold_table_count": 10,
+      "rejected_count": 0,
+      "error_message": null,
+      "has_dq_summary": false
+    },
+    {
+      "run_id": "c5d4c6db-64ae-4a7d-b7b1-d43fbf215fd2",
+      "started_at": "2026-12-31T15:53:59.335291+00:00",
+      "finished_at": "2026-12-31T15:54:00.044173+00:00",
+      "duration_ms": 708.9,
+      "mode": "full",
+      "company_filter": "ELFARIDA-DEMO",
+      "status": "success",
+      "dq_passed": true,
+      "bronze_dataset_count": 18,
+      "silver_table_count": 18,
+      "gold_table_count": 10,
+      "rejected_count": 0,
+      "error_message": null,
+      "has_dq_summary": false
+    }
+  ]
+}

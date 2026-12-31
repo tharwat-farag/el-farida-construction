@@ -135,3 +135,140 @@ export function buildCsv(
   const body = rows.map((r) => r.map(csvEscape).join(",")).join("\n");
   return body ? `${head}\n${body}` : head;
 }
+
+export interface StatusCountItem {
+  status: string;
+  count: number;
+  amount: number;
+}
+
+export function countProjectsByStatus(projects: GoldProject[]): StatusCountItem[] {
+  const map = new Map<string, StatusCountItem>();
+  for (const p of projects) {
+    const key = (p.status || "unknown").toLowerCase();
+    const cur = map.get(key) ?? { status: key, count: 0, amount: 0 };
+    cur.count += 1;
+    cur.amount = Math.round((cur.amount + p.contract_value) * 100) / 100;
+    map.set(key, cur);
+  }
+  return Array.from(map.values()).sort((a, b) => b.count - a.count || a.status.localeCompare(b.status));
+}
+
+export function countPurchaseOrdersByStatus(
+  pos: GoldPurchaseOrder[]
+): StatusCountItem[] {
+  const map = new Map<string, StatusCountItem>();
+  for (const po of pos) {
+    const key = (po.status || "unknown").toLowerCase();
+    const cur = map.get(key) ?? { status: key, count: 0, amount: 0 };
+    cur.count += 1;
+    cur.amount = Math.round((cur.amount + po.total_amount) * 100) / 100;
+    map.set(key, cur);
+  }
+  return Array.from(map.values()).sort((a, b) => b.count - a.count || a.status.localeCompare(b.status));
+}
+
+export function getProcurementSplit(pos: GoldPurchaseOrder[]): {
+  activeCount: number;
+  cancelledCount: number;
+  activeByCurrency: Record<string, number>;
+  cancelledByCurrency: Record<string, number>;
+  receivedQtyTotal: number;
+  orderedQtyTotal: number;
+} {
+  const activeRows: Array<{ currency_code: string; amount: number }> = [];
+  const cancelledRows: Array<{ currency_code: string; amount: number }> = [];
+  let activeCount = 0;
+  let cancelledCount = 0;
+  let receivedQtyTotal = 0;
+  let orderedQtyTotal = 0;
+
+  for (const po of pos) {
+    const isCancelled = (po.status || "").toLowerCase() === "cancelled";
+    if (isCancelled) {
+      cancelledCount += 1;
+      cancelledRows.push({ currency_code: po.currency_code, amount: po.total_amount });
+    } else {
+      activeCount += 1;
+      activeRows.push({ currency_code: po.currency_code, amount: po.total_amount });
+      receivedQtyTotal += po.received_qty;
+      orderedQtyTotal += po.ordered_qty;
+    }
+  }
+
+  return {
+    activeCount,
+    cancelledCount,
+    activeByCurrency: sumAmountsByCurrency(activeRows),
+    cancelledByCurrency: sumAmountsByCurrency(cancelledRows),
+    receivedQtyTotal: Math.round(receivedQtyTotal * 100) / 100,
+    orderedQtyTotal: Math.round(orderedQtyTotal * 100) / 100,
+  };
+}
+
+export function getPrimaryCurrency(
+  rows: Array<{ currency_code: string }>,
+  fallback = "EGP"
+): string {
+  const first = rows.find((r) => Boolean(r.currency_code))?.currency_code;
+  return (first || fallback).toUpperCase();
+}
+
+export type ProjectSortField =
+  | "project_code"
+  | "contract_value"
+  | "planned_budget"
+  | "actual_cost"
+  | "progress_percent";
+
+export function sortProjects(
+  projects: GoldProject[],
+  field: ProjectSortField,
+  direction: "asc" | "desc" = "desc"
+): GoldProject[] {
+  const mult = direction === "asc" ? 1 : -1;
+  return [...projects].sort((a, b) => {
+    if (field === "project_code") {
+      return a.project_code.localeCompare(b.project_code) * mult;
+    }
+    return (a[field] - b[field]) * mult;
+  });
+}
+
+export function summarizeAccountsByCategory(
+  rows: Array<{
+    account_category: string;
+    total_debit: number;
+    total_credit: number;
+    balance: number;
+  }>
+): Array<{
+  category: string;
+  count: number;
+  total_debit: number;
+  total_credit: number;
+  net_balance: number;
+}> {
+  const map = new Map<
+    string,
+    { category: string; count: number; total_debit: number; total_credit: number; net_balance: number }
+  >();
+  for (const r of rows) {
+    const key = (r.account_category || "other").toLowerCase();
+    const cur = map.get(key) ?? {
+      category: key,
+      count: 0,
+      total_debit: 0,
+      total_credit: 0,
+      net_balance: 0,
+    };
+    cur.count += 1;
+    cur.total_debit = Math.round((cur.total_debit + r.total_debit) * 100) / 100;
+    cur.total_credit = Math.round((cur.total_credit + r.total_credit) * 100) / 100;
+    cur.net_balance = Math.round((cur.net_balance + r.balance) * 100) / 100;
+    map.set(key, cur);
+  }
+  return Array.from(map.values()).sort(
+    (a, b) => Math.abs(b.total_debit - b.total_credit) - Math.abs(a.total_debit - a.total_credit)
+  );
+}

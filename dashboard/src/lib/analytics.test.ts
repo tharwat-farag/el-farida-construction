@@ -2,12 +2,18 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   buildCsv,
+  countProjectsByStatus,
+  countPurchaseOrdersByStatus,
   filterProjects,
   filterPurchaseOrders,
   getAvailableCompanies,
   getCompanyAnalytics,
+  getPrimaryCurrency,
+  getProcurementSplit,
   resolveDefaultCompanyCode,
+  sortProjects,
   sumAmountsByCurrency,
+  summarizeAccountsByCategory,
 } from "./analytics.ts";
 import type { GoldSnapshot } from "../types/gold.ts";
 
@@ -147,4 +153,45 @@ test("CSV export escapes commas and quotes", () => {
     [["P-1", 'Tower "A", North']]
   );
   assert.equal(csv, 'Code,Name\nP-1,"Tower ""A"", North"');
+});
+
+test("project and PO status grouping and procurement split exclude cancelled from active", () => {
+  const snap = hydrated();
+  const projStatuses = countProjectsByStatus(snap.projects);
+  assert.equal(projStatuses.reduce((sum, x) => sum + x.count, 0), 2);
+  assert.equal(projStatuses.find((x) => x.status === "in_progress")?.amount, 1500);
+
+  const poStatuses = countPurchaseOrdersByStatus(snap.purchase_orders);
+  assert.equal(poStatuses.reduce((sum, x) => sum + x.count, 0), 2);
+
+  const split = getProcurementSplit(snap.purchase_orders);
+  assert.equal(split.activeCount, 1);
+  assert.equal(split.cancelledCount, 1);
+  assert.deepEqual(split.activeByCurrency, { EGP: 400 });
+  assert.deepEqual(split.cancelledByCurrency, { USD: 100 });
+  assert.equal(split.orderedQtyTotal, 10);
+  assert.equal(split.receivedQtyTotal, 4);
+
+  assert.equal(getPrimaryCurrency(snap.projects), "EGP");
+  assert.equal(getPrimaryCurrency([]), "EGP");
+});
+
+test("project sorting and trial balance category summarization", () => {
+  const snap = hydrated();
+  const byBudgetDesc = sortProjects(snap.projects, "planned_budget", "desc");
+  assert.equal(byBudgetDesc[0].project_code, "P-1");
+  const byProgressAsc = sortProjects(snap.projects, "progress_percent", "asc");
+  assert.equal(byProgressAsc[0].project_code, "P-1");
+
+  const summary = summarizeAccountsByCategory([
+    { account_category: "asset", total_debit: 500, total_credit: 100, balance: 400 },
+    { account_category: "asset", total_debit: 200, total_credit: 0, balance: 200 },
+    { account_category: "expense", total_debit: 50, total_credit: 0, balance: 50 },
+  ]);
+  assert.equal(summary.length, 2);
+  const assetRow = summary.find((r) => r.category === "asset");
+  assert.equal(assetRow?.count, 2);
+  assert.equal(assetRow?.total_debit, 700);
+  assert.equal(assetRow?.total_credit, 100);
+  assert.equal(assetRow?.net_balance, 600);
 });

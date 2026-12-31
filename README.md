@@ -152,8 +152,8 @@ Located in [`data_platform/`](data_platform/), the pipeline keeps analytical com
 | **Android Debug Build** | `android\gradlew.bat assembleDebug --no-daemon` | **PASS** — `BUILD SUCCESSFUL` |
 | **Backend Pytest Suite** | `backend\.venv\Scripts\python.exe -m pytest -q` | **PASS** — `73` passed, `8` skipped (PG-only), `0` failed |
 | **Data Platform (Phases A–C)** | `pytest data_platform/test_pipeline.py data_platform/test_quality.py data_platform/test_runner.py -v` | **PASS** — `26/26` passed + live `54/54` DQ (`0.0000` reconciliation diff) |
-| **Analytics Serving Layer** | `node --experimental-strip-types --test dashboard/src/lib/analytics.test.ts` | **PASS** — `4/4` passed |
-| **Next.js Dashboard** | `npm.cmd --prefix dashboard run lint && build` | **PASS** — `0` TS errors, `/` + dynamic `GET /api/analytics` |
+| **Analytics & Observability Tests** | `node --experimental-strip-types --test dashboard/src/lib/analytics.test.ts dashboard/src/lib/observability.test.ts` | **PASS** — `9/9` passed |
+| **Next.js Intelligence Portal** | `npm.cmd --prefix dashboard run lint && build` | **PASS** — `0` TS errors, `8` routes (`/`, `/projects`, `/finance`, `/procurement`, `/inventory`, `/data-platform`, `/architecture`, `/about`) + dynamic `GET /api/analytics` |
 | **Neon Staging Stack** | `docker-compose.neon.yml` (Phases 1–4) | **PASS** — PG `16.16` restored (`117` tables), `12/12` endpoints `HTTP 200`, `0` errors |
 
 ---

@@ -1,7 +1,7 @@
-import AnalyticsDashboard from "@/components/AnalyticsDashboard";
+import ExecutiveDashboard from "@/components/executive/ExecutiveDashboard";
 import goldSnapshot from "@/data/gold_snapshot.json";
 import type { GoldSnapshot } from "@/types/gold";
 
 export default function HomePage() {
-  return <AnalyticsDashboard snapshot={goldSnapshot as GoldSnapshot} />;
+  return <ExecutiveDashboard snapshot={goldSnapshot as GoldSnapshot} />;
 }
