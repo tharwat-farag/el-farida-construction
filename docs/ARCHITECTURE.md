@@ -72,3 +72,19 @@ ElFaridaConstruction/
   - `src/features/execution/` — Phase 09 site execution & operations (8 screens)
   - `src/features/development/` — Phase 10 real estate development (5 screens)
   - `src/features/finance/` — Phase 11 & 11.1 finance & accounting (`FinanceScreen` dashboard, 9 list/report screens, 7 interactive create/manage forms, reusable `SearchablePicker`)
+  - `src/features/procurement/` — Material Requests, Convert MR→PO, Purchase Orders (list/details/approve/cancel), Receive PO (GRN), Goods Receipts, Project Material Cost Summary
+
+## 4. Data Engineering Platform & Analytics Dashboard
+
+Analytical workloads are strictly isolated from operational PostgreSQL (`SET TRANSACTION READ ONLY` extraction only; zero write-back).
+
+- **`data_platform/`**:
+  - `pipeline.py` — extracts `18` tables into Bronze JSONL (`data_platform/bronze/`), persists `18` cleaned/deduplicated `silver_*` tables, and builds `6` Gold dimensions + `4` Gold facts purely from Silver inside `data_platform/warehouse/siteledger_analytics.db`.
+  - `quality.py` — `54` live DQ checks (table presence, PK/null/business-key uniqueness across all 28 Silver & Gold tables, FK integrity across all 4 Gold facts, exact `Decimal` Source-to-Gold reconciliation `< 0.01`, and freshness validation).
+  - `runner.py` + `run_pipeline.ps1` / `run_pipeline.sh` — atomic file lock with stale-lock recovery, timeout, transient-only retry, and structured JSON logs.
+  - `.github/workflows/data-platform-ci.yml` — runs all `26` synthetic tests with zero DB credentials.
+  - Detailed guide: [`data_platform/README.md`](../data_platform/README.md).
+- **`dashboard/`** (Next.js 15 App Router + TypeScript):
+  - Consumes the multi-company Gold export (`dashboard/src/data/gold_snapshot.json`) via `src/lib/analytics.ts` and exposes `GET /api/analytics?company=CODE`.
+  - Explicitly operates in `periodic_snapshot` mode with company isolation, search/status filters, CSV export, and DQ/freshness indicators.
+  - KPI definitions: [`docs/ANALYTICS_KPI_REFERENCE.md`](ANALYTICS_KPI_REFERENCE.md).

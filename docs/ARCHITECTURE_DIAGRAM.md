@@ -27,29 +27,29 @@ flowchart TB
   subgraph DataPlatform["Analytical Data Platform (Isolated Workload)"]
     direction LR
     Extract["Read-Only Extractor\nSET TRANSACTION READ ONLY"]
-    Bronze["Bronze Layer\nRaw JSONL Snapshots\n(17 ERP Tables)"]
-    Silver["Silver Layer\nTyped, Cleaned &\nNormalized Tables"]
-    Gold["Gold Layer\nDimensional Star Schema\n(dim_* & fact_*) + DQ Checks"]
+    Bronze["Bronze Layer\nRaw JSONL Snapshots\n(18 ERP Tables)"]
+    Silver["Silver Layer\n18 Persisted silver_* Tables\n(Typed, Deduped)"]
+    Gold["Gold Layer\n6 dim_* & 4 fact_* Tables\n+ 54 DQ Checks & pipeline_runs"]
     Extract --> Bronze --> Silver --> Gold
   end
 
   subgraph Analytics["Executive Analytics Layer"]
-    Dash["Next.js 15 Analytics Dashboard\nRead-Only Gold Snapshot\n(No Direct DB Connection)"]
+    Dash["Next.js 15 Analytics Dashboard\nMulti-Company Gold Snapshot\n+ GET /api/analytics"]
   end
 
   Mobile -->|"HTTPS REST API"| Nginx
   Nginx -->|"Internal Network"| API
   API -->|"Pooled TLS (-pooler)\nRead / Write ERP"| PG
   PG -.->|"Read-Only Extraction\n(No Write-Back)"| Extract
-  Gold -->|"gold_snapshot.json"| Dash
+  Gold -->|"gold_snapshot.json\n(periodic_snapshot)"| Dash
 ```
 
 ## Workload Separation Guarantees
 
 | Boundary | Operational ERP | Analytical Data Platform |
 | --- | --- | --- |
-| **Database** | PostgreSQL 16 (`elfarida_db` / Neon PG 16) | Isolated SQLite Warehouse (`siteledger_analytics.db`) |
+| **Database** | PostgreSQL 16 (`elfarida_db` / Neon PG 16) | Isolated SQLite Warehouse (`siteledger_analytics.db`, `29` tables) |
 | **Access Mode** | Read / Write via FastAPI Services & RBAC | `SET TRANSACTION READ ONLY` extraction only |
-| **Schema** | Normalized OLTP (`117` tables, `511` FKs) | Medallion Bronze → Silver → Gold Star Schema (`dim_*`, `fact_*`) |
-| **Consumer** | React Native Mobile App (via Nginx + FastAPI) | Next.js 15 Dashboard (static read-only Gold snapshot) |
-| **Migrations** | Alembic `0001`–`0016` via direct unpooled endpoint | Automated pipeline rebuild with Data Quality gate |
+| **Schema** | Normalized OLTP (`117` tables, `511` FKs) | Medallion Bronze (`18`) → Silver (`18`) → Gold (`6` dim + `4` fact) + `pipeline_runs` |
+| **Consumer** | React Native Mobile App (via Nginx + FastAPI) | Next.js 15 Dashboard (multi-company snapshot + `GET /api/analytics`) |
+| **Migrations** | Alembic `0001`–`0016` via direct unpooled endpoint | Safeguarded runner (`runner.py`) with atomic lock, retry & `54` DQ checks |

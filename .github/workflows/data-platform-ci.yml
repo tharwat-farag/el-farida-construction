@@ -1,0 +1,54 @@
+name: Data Platform CI
+
+on:
+  push:
+    branches: [main, develop]
+    paths:
+      - "data_platform/**"
+      - ".github/workflows/data-platform-ci.yml"
+  pull_request:
+    paths:
+      - "data_platform/**"
+      - ".github/workflows/data-platform-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: data-platform-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  data-platform-tests:
+    name: Medallion ETL, Data Quality & Runner Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install minimal CI dependencies
+        run: pip install --no-cache-dir "sqlalchemy>=2.0.35,<3.0.0" "pytest>=8.0.0,<9.0.0"
+
+      - name: Run synthetic unit, DQ & runner tests (no DB credentials required)
+        env:
+          PYTHONPATH: .
+        run: >-
+          pytest
+          data_platform/test_pipeline.py
+          data_platform/test_quality.py
+          data_platform/test_runner.py
+          -v
+          --junitxml=data-platform-junit.xml
+
+      - name: Upload test report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: data-platform-junit-report
+          path: data-platform-junit.xml
+          retention-days: 7

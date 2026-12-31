@@ -96,4 +96,5 @@ data_platform/warehouse/*.db
 dashboard/.next/
 dashboard/out/
 dashboard/next-env.d.ts
+*.tsbuildinfo
 /*.log

@@ -120,14 +120,15 @@ Operational ERP workloads (read/write OLTP) and analytical workloads (read-only 
 
 ## Data Engineering Architecture
 
-Located in [`data_platform/`](data_platform/), the pipeline keeps analytical compute completely off the operational database:
+Located in [`data_platform/`](data_platform/), the pipeline keeps analytical compute completely off the operational database (full documentation in [`data_platform/README.md`](data_platform/README.md)):
 
-1. **Extract (Read-Only):** Queries `17` core ERP tables from PostgreSQL inside `SET TRANSACTION READ ONLY`.
-2. **Bronze (`data_platform/bronze/*.jsonl`):** Immutable raw table snapshots (git-ignored).
-3. **Silver (`silver_*`):** Deduplicated, typed, and normalized tables inside `data_platform/warehouse/siteledger_analytics.db` (git-ignored).
-4. **Gold (`dim_*`, `fact_*`):** Dimensional star schema powering project finance, budget vs actual, procurement fulfillment, inventory movements, and general ledger summaries.
-5. **Data Quality Gate:** Automated checks confirm zero null keys, balanced Trial Balance (`DR = CR`), and valid Balance Sheet equation (`Assets = Liabilities + Equity + Net Income`).
-6. **Export:** Outputs `dashboard/src/data/gold_snapshot.json` consumed read-only by the Next.js dashboard (zero direct PostgreSQL credentials in the frontend).
+1. **Extract (Read-Only):** Queries `18` core ERP tables (including `contracts`) from PostgreSQL inside `SET TRANSACTION READ ONLY`.
+2. **Bronze (`data_platform/bronze/*.jsonl`):** `18` immutable raw table snapshots (git-ignored).
+3. **Silver (`18` persisted `silver_*` tables):** Normalized, typed, PK-deduplicated tables inside `data_platform/warehouse/siteledger_analytics.db` (git-ignored) with explicit rejected-row tracking.
+4. **Gold (`6` `dim_*` + `4` `fact_*`):** Built exclusively via SQL from persisted `silver_*` tables (never raw Bronze dicts), plus `pipeline_runs` metadata table.
+5. **Data Quality Gate (`54` live checks):** PK/null/business-key validation across all `28` Silver & Gold tables, FK integrity across all `4` Gold facts, `Decimal` Source-to-Gold reconciliation (`< 0.01`, currency-separated), and freshness checks.
+6. **Orchestration & CI:** Safeguarded runner (`data_platform/runner.py`, `run_pipeline.ps1` / `run_pipeline.sh`) with atomic locking, stale-lock recovery, timeout, and transient-only retry, plus `.github/workflows/data-platform-ci.yml`.
+7. **Serving & Export:** Outputs multi-company `dashboard/src/data/gold_snapshot.json` (`periodic_snapshot` mode) consumed through `dashboard/src/lib/analytics.ts` and exposed at `GET /api/analytics?company=CODE` (KPI reference: [`docs/ANALYTICS_KPI_REFERENCE.md`](docs/ANALYTICS_KPI_REFERENCE.md)).
 
 ---
 
@@ -150,8 +151,9 @@ Located in [`data_platform/`](data_platform/), the pipeline keeps analytical com
 | **Mobile Jest Suite** | `npm.cmd test -- --watchAll=false --testTimeout=15000` | **PASS** — `19/19` suites, `40/40` tests |
 | **Android Debug Build** | `android\gradlew.bat assembleDebug --no-daemon` | **PASS** — `BUILD SUCCESSFUL` |
 | **Backend Pytest Suite** | `backend\.venv\Scripts\python.exe -m pytest -q` | **PASS** — `73` passed, `8` skipped (PG-only), `0` failed |
-| **Data Platform Pipeline** | `pytest data_platform/test_pipeline.py -v` + live run | **PASS** — `1` passed + `DATA QUALITY: PASS` |
-| **Next.js Dashboard** | `npm.cmd --prefix dashboard run lint && build` | **PASS** — `0` TS errors, static prerender (`106 kB` First Load JS) |
+| **Data Platform (Phases A–C)** | `pytest data_platform/test_pipeline.py data_platform/test_quality.py data_platform/test_runner.py -v` | **PASS** — `26/26` passed + live `54/54` DQ (`0.0000` reconciliation diff) |
+| **Analytics Serving Layer** | `node --experimental-strip-types --test dashboard/src/lib/analytics.test.ts` | **PASS** — `4/4` passed |
+| **Next.js Dashboard** | `npm.cmd --prefix dashboard run lint && build` | **PASS** — `0` TS errors, `/` + dynamic `GET /api/analytics` |
 | **Neon Staging Stack** | `docker-compose.neon.yml` (Phases 1–4) | **PASS** — PG `16.16` restored (`117` tables), `12/12` endpoints `HTTP 200`, `0` errors |
 
 ---
@@ -218,6 +220,8 @@ All populated `.env*` files, database dumps (`backups/`), and `android/app/debug
 
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — System architecture details
 - [`docs/ARCHITECTURE_DIAGRAM.md`](docs/ARCHITECTURE_DIAGRAM.md) — Editable Mermaid architecture source
+- [`data_platform/README.md`](data_platform/README.md) — Medallion ETL, DQ rules, runner & CI guide
+- [`docs/ANALYTICS_KPI_REFERENCE.md`](docs/ANALYTICS_KPI_REFERENCE.md) — KPI formulas, serving API & limitations
 - [`docs/DATABASE_SCHEMA.md`](docs/DATABASE_SCHEMA.md) — Relational schema overview
 - [`docs/RBAC_PERMISSION_MATRIX.md`](docs/RBAC_PERMISSION_MATRIX.md) — Role & permission matrix
 - [`docs/DEMO_DATA_GUIDE.md`](docs/DEMO_DATA_GUIDE.md) — `ELFARIDA-DEMO` seeding & demo guide

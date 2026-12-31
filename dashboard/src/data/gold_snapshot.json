@@ -1,21 +1,28 @@
 {
-  "generated_at": "2026-12-31T13:09:27.028822+00:00",
+  "generated_at": "2026-12-31T16:01:25.575771+00:00",
+  "default_company_code": "ELFARIDA-DEMO",
+  "refresh_mode": "periodic_snapshot",
   "company": {
+    "company_id": "612cc19d-8924-4efb-a375-318762209720",
     "code": "ELFARIDA-DEMO",
     "name_en": "EL FARIDA DEMO COMPANY",
     "name_ar": "\u0634\u0631\u0643\u0629 \u0627\u0644\u0641\u0631\u064a\u062f\u0629 \u0627\u0644\u062a\u062c\u0631\u064a\u0628\u064a\u0629 \u0644\u0644\u0645\u0642\u0627\u0648\u0644\u0627\u062a \u0648\u0627\u0644\u062a\u0637\u0648\u064a\u0631 \u0627\u0644\u0639\u0642\u0627\u0631\u064a"
   },
   "kpis": {
     "total_projects": 9,
-    "total_contract_value": 0.0,
+    "active_projects": 5,
+    "total_contract_value": 16361172.03,
     "total_planned_budget": 316700000.0,
     "total_invoiced_revenue": 8721000.0,
     "total_actual_cost": 1006615.0,
     "total_po_amount": 579750.0,
+    "cancelled_po_amount": 59000.0,
     "po_count": 5,
     "trial_balance_debit": 12962100.0,
     "trial_balance_credit": 12962100.0,
     "trial_balance_balanced": true,
+    "ledger_revenue": 0.0,
+    "ledger_expenses": 42000.0,
     "ledger_net_income": -42000.0,
     "total_assets": 12708000.0,
     "total_liabilities": 0.0,
@@ -24,82 +31,6 @@
   },
   "projects": [
     {
-      "project_id": "2a851ae0-b640-4515-a727-c904a2a20d23",
-      "company_id": "612cc19d-8924-4efb-a375-318762209720",
-      "project_code": "PRJ-D001",
-      "project_name": "Nile Logistics Warehouse Expansion",
-      "activity": "contracting",
-      "status": "in_progress",
-      "currency_code": "EGP",
-      "contract_value": 0.0,
-      "planned_budget": 15500000.0,
-      "invoiced_revenue": 2280000.0,
-      "billed_costs": 661200.0,
-      "direct_expenses": 39900.0,
-      "material_consumed_cost": 161875.0,
-      "actual_cost": 862975.0,
-      "budget_variance": 14637025.0,
-      "gross_profit": 1417025.0,
-      "progress_percent": 55.0
-    },
-    {
-      "project_id": "9f8245b9-2cc3-486a-806a-fd1aaa53d635",
-      "company_id": "612cc19d-8924-4efb-a375-318762209720",
-      "project_code": "PRJ-D002",
-      "project_name": "Delta Medical Center Wing B",
-      "activity": "contracting",
-      "status": "in_progress",
-      "currency_code": "EGP",
-      "contract_value": 0.0,
-      "planned_budget": 24000000.0,
-      "invoiced_revenue": 3990000.0,
-      "billed_costs": 143640.0,
-      "direct_expenses": 0.0,
-      "material_consumed_cost": 0.0,
-      "actual_cost": 143640.0,
-      "budget_variance": 23856360.0,
-      "gross_profit": 3846360.0,
-      "progress_percent": 40.0
-    },
-    {
-      "project_id": "6368882e-fa5a-4753-8ec1-9c21c8974216",
-      "company_id": "612cc19d-8924-4efb-a375-318762209720",
-      "project_code": "PRJ-D003",
-      "project_name": "Villa Khalil Turnkey Finishing",
-      "activity": "contracting",
-      "status": "completed",
-      "currency_code": "EGP",
-      "contract_value": 0.0,
-      "planned_budget": 4800000.0,
-      "invoiced_revenue": 1368000.0,
-      "billed_costs": 0.0,
-      "direct_expenses": 0.0,
-      "material_consumed_cost": 0.0,
-      "actual_cost": 0.0,
-      "budget_variance": 4800000.0,
-      "gross_profit": 1368000.0,
-      "progress_percent": 100.0
-    },
-    {
-      "project_id": "5f1954b6-75fe-44b3-a6a7-0d8243906cf5",
-      "company_id": "612cc19d-8924-4efb-a375-318762209720",
-      "project_code": "PRJ-D004",
-      "project_name": "Pyramids Boutique Hotel Renovation",
-      "activity": "contracting",
-      "status": "planned",
-      "currency_code": "EGP",
-      "contract_value": 0.0,
-      "planned_budget": 12500000.0,
-      "invoiced_revenue": 0.0,
-      "billed_costs": 0.0,
-      "direct_expenses": 0.0,
-      "material_consumed_cost": 0.0,
-      "actual_cost": 0.0,
-      "budget_variance": 12500000.0,
-      "gross_profit": 0.0,
-      "progress_percent": 0.0
-    },
-    {
       "project_id": "06305180-2f2d-4b25-9fda-24f3acb96aec",
       "company_id": "612cc19d-8924-4efb-a375-318762209720",
       "project_code": "PRJ-D005",
@@ -107,7 +38,7 @@
       "activity": "contracting",
       "status": "on_hold",
       "currency_code": "EGP",
-      "contract_value": 0.0,
+      "contract_value": 10944000.0,
       "planned_budget": 9600000.0,
       "invoiced_revenue": 0.0,
       "billed_costs": 0.0,
@@ -126,7 +57,7 @@
       "activity": "contracting",
       "status": "in_progress",
       "currency_code": "EGP",
-      "contract_value": 0.0,
+      "contract_value": 1480465.81,
       "planned_budget": 7200000.0,
       "invoiced_revenue": 1083000.0,
       "billed_costs": 0.0,
@@ -138,23 +69,61 @@
       "progress_percent": 68.0
     },
     {
-      "project_id": "ce42cc08-1446-415f-bf33-dc0bed80d9aa",
+      "project_id": "2a851ae0-b640-4515-a727-c904a2a20d23",
       "company_id": "612cc19d-8924-4efb-a375-318762209720",
-      "project_code": "PRJ-D007",
-      "project_name": "San Stefano Retail Fa\u00e7ade Upgrade",
+      "project_code": "PRJ-D001",
+      "project_name": "Nile Logistics Warehouse Expansion",
       "activity": "contracting",
-      "status": "cancelled",
+      "status": "in_progress",
       "currency_code": "EGP",
-      "contract_value": 0.0,
-      "planned_budget": 3100000.0,
-      "invoiced_revenue": 0.0,
+      "contract_value": 1362620.75,
+      "planned_budget": 15500000.0,
+      "invoiced_revenue": 2280000.0,
+      "billed_costs": 661200.0,
+      "direct_expenses": 39900.0,
+      "material_consumed_cost": 161875.0,
+      "actual_cost": 862975.0,
+      "budget_variance": 14637025.0,
+      "gross_profit": 1417025.0,
+      "progress_percent": 55.0
+    },
+    {
+      "project_id": "9f8245b9-2cc3-486a-806a-fd1aaa53d635",
+      "company_id": "612cc19d-8924-4efb-a375-318762209720",
+      "project_code": "PRJ-D002",
+      "project_name": "Delta Medical Center Wing B",
+      "activity": "contracting",
+      "status": "in_progress",
+      "currency_code": "EGP",
+      "contract_value": 1358545.1,
+      "planned_budget": 24000000.0,
+      "invoiced_revenue": 3990000.0,
+      "billed_costs": 143640.0,
+      "direct_expenses": 0.0,
+      "material_consumed_cost": 0.0,
+      "actual_cost": 143640.0,
+      "budget_variance": 23856360.0,
+      "gross_profit": 3846360.0,
+      "progress_percent": 40.0
+    },
+    {
+      "project_id": "6368882e-fa5a-4753-8ec1-9c21c8974216",
+      "company_id": "612cc19d-8924-4efb-a375-318762209720",
+      "project_code": "PRJ-D003",
+      "project_name": "Villa Khalil Turnkey Finishing",
+      "activity": "contracting",
+      "status": "completed",
+      "currency_code": "EGP",
+      "contract_value": 1215540.37,
+      "planned_budget": 4800000.0,
+      "invoiced_revenue": 1368000.0,
       "billed_costs": 0.0,
       "direct_expenses": 0.0,
       "material_consumed_cost": 0.0,
       "actual_cost": 0.0,
-      "budget_variance": 3100000.0,
-      "gross_profit": 0.0,
-      "progress_percent": 0.0
+      "budget_variance": 4800000.0,
+      "gross_profit": 1368000.0,
+      "progress_percent": 100.0
     },
     {
       "project_id": "5842463d-7703-4c2d-93ca-7dcf5ac2bd8c",
@@ -193,6 +162,44 @@
       "budget_variance": 120000000.0,
       "gross_profit": 0.0,
       "progress_percent": 35.0
+    },
+    {
+      "project_id": "5f1954b6-75fe-44b3-a6a7-0d8243906cf5",
+      "company_id": "612cc19d-8924-4efb-a375-318762209720",
+      "project_code": "PRJ-D004",
+      "project_name": "Pyramids Boutique Hotel Renovation",
+      "activity": "contracting",
+      "status": "planned",
+      "currency_code": "EGP",
+      "contract_value": 0.0,
+      "planned_budget": 12500000.0,
+      "invoiced_revenue": 0.0,
+      "billed_costs": 0.0,
+      "direct_expenses": 0.0,
+      "material_consumed_cost": 0.0,
+      "actual_cost": 0.0,
+      "budget_variance": 12500000.0,
+      "gross_profit": 0.0,
+      "progress_percent": 0.0
+    },
+    {
+      "project_id": "ce42cc08-1446-415f-bf33-dc0bed80d9aa",
+      "company_id": "612cc19d-8924-4efb-a375-318762209720",
+      "project_code": "PRJ-D007",
+      "project_name": "San Stefano Retail Fa\u00e7ade Upgrade",
+      "activity": "contracting",
+      "status": "cancelled",
+      "currency_code": "EGP",
+      "contract_value": 0.0,
+      "planned_budget": 3100000.0,
+      "invoiced_revenue": 0.0,
+      "billed_costs": 0.0,
+      "direct_expenses": 0.0,
+      "material_consumed_cost": 0.0,
+      "actual_cost": 0.0,
+      "budget_variance": 3100000.0,
+      "gross_profit": 0.0,
+      "progress_percent": 0.0
     }
   ],
   "purchase_orders": [
@@ -277,6 +284,43 @@
       "fulfillment_pct": 0.0
     }
   ],
+  "suppliers": [
+    {
+      "supplier_name": "Ezz Steel Distribution",
+      "currency_code": "EGP",
+      "po_count": 1,
+      "active_amount": 395000.0,
+      "cancelled_amount": 0.0
+    },
+    {
+      "supplier_name": "Cleopatra Ceramics Trading",
+      "currency_code": "EGP",
+      "po_count": 1,
+      "active_amount": 126000.0,
+      "cancelled_amount": 0.0
+    },
+    {
+      "supplier_name": "Suez Cement Group",
+      "currency_code": "EGP",
+      "po_count": 1,
+      "active_amount": 31000.0,
+      "cancelled_amount": 0.0
+    },
+    {
+      "supplier_name": "Jotun Egypt Paints",
+      "currency_code": "EGP",
+      "po_count": 1,
+      "active_amount": 27750.0,
+      "cancelled_amount": 0.0
+    },
+    {
+      "supplier_name": "Elsewedy Cables Supply",
+      "currency_code": "EGP",
+      "po_count": 1,
+      "active_amount": 0.0,
+      "cancelled_amount": 59000.0
+    }
+  ],
   "inventory_by_movement_type": [
     {
       "movement_type": "adjustment_out",
@@ -302,6 +346,71 @@
       "movement_type": "transfer_out",
       "count": 1,
       "total_cost": 23250.0
+    }
+  ],
+  "inventory_by_material": [
+    {
+      "material_code": "MAT-D002",
+      "currency_code": "EGP",
+      "movement_count": 3,
+      "total_qty": 38.0,
+      "total_cost": 1501000.0
+    },
+    {
+      "material_code": "MAT-D008",
+      "currency_code": "EGP",
+      "movement_count": 1,
+      "total_qty": 600.0,
+      "total_cost": 252000.0
+    },
+    {
+      "material_code": "MAT-D001",
+      "currency_code": "EGP",
+      "movement_count": 5,
+      "total_qty": 1325.0,
+      "total_cost": 205375.0
+    },
+    {
+      "material_code": "MAT-D003",
+      "currency_code": "EGP",
+      "movement_count": 1,
+      "total_qty": 5.0,
+      "total_cost": 199000.0
+    },
+    {
+      "material_code": "MAT-D016",
+      "currency_code": "EGP",
+      "movement_count": 1,
+      "total_qty": 40.0,
+      "total_cost": 118000.0
+    },
+    {
+      "material_code": "MAT-D005",
+      "currency_code": "EGP",
+      "movement_count": 2,
+      "total_qty": 18120.0,
+      "total_cost": 57984.0
+    },
+    {
+      "material_code": "MAT-D019",
+      "currency_code": "EGP",
+      "movement_count": 1,
+      "total_qty": 60.0,
+      "total_cost": 53400.0
+    },
+    {
+      "material_code": "MAT-D014",
+      "currency_code": "EGP",
+      "movement_count": 1,
+      "total_qty": 250.0,
+      "total_cost": 28750.0
+    },
+    {
+      "material_code": "MAT-D010",
+      "currency_code": "EGP",
+      "movement_count": 1,
+      "total_qty": 45.0,
+      "total_cost": 8325.0
     }
   ],
   "trial_balance": [
@@ -350,5 +459,618 @@
       "total_credit": 85000.0,
       "balance": 42000.0
     }
-  ]
+  ],
+  "companies": {
+    "123": {
+      "company": {
+        "company_id": "b39ff3b5-ec4b-4fa0-8a64-23948e393e17",
+        "code": "123",
+        "name_en": "Native Minds",
+        "name_ar": "\u0646\u064a\u062a\u064a\u0641 \u0645\u0627\u064a\u0646\u062f"
+      },
+      "kpis": {
+        "total_projects": 0,
+        "active_projects": 0,
+        "total_contract_value": 0,
+        "total_planned_budget": 0,
+        "total_invoiced_revenue": 0,
+        "total_actual_cost": 0,
+        "total_po_amount": 0,
+        "cancelled_po_amount": 0,
+        "po_count": 0,
+        "trial_balance_debit": 0,
+        "trial_balance_credit": 0,
+        "trial_balance_balanced": true,
+        "ledger_revenue": 0.0,
+        "ledger_expenses": 0.0,
+        "ledger_net_income": 0.0,
+        "total_assets": 0.0,
+        "total_liabilities": 0.0,
+        "total_equity": 0.0,
+        "balance_sheet_balanced": true
+      },
+      "projects": [],
+      "purchase_orders": [],
+      "suppliers": [],
+      "inventory_by_movement_type": [],
+      "inventory_by_material": [],
+      "trial_balance": []
+    },
+    "1231": {
+      "company": {
+        "company_id": "527e1771-62f1-40c6-8368-3b015ace7618",
+        "code": "1231",
+        "name_en": "Elfarida",
+        "name_ar": "\u0627\u0644\u0641\u0631\u064a\u062f\u0647"
+      },
+      "kpis": {
+        "total_projects": 0,
+        "active_projects": 0,
+        "total_contract_value": 0,
+        "total_planned_budget": 0,
+        "total_invoiced_revenue": 0,
+        "total_actual_cost": 0,
+        "total_po_amount": 0,
+        "cancelled_po_amount": 0,
+        "po_count": 0,
+        "trial_balance_debit": 0,
+        "trial_balance_credit": 0,
+        "trial_balance_balanced": true,
+        "ledger_revenue": 0.0,
+        "ledger_expenses": 0.0,
+        "ledger_net_income": 0.0,
+        "total_assets": 0.0,
+        "total_liabilities": 0.0,
+        "total_equity": 0.0,
+        "balance_sheet_balanced": true
+      },
+      "projects": [],
+      "purchase_orders": [],
+      "suppliers": [],
+      "inventory_by_movement_type": [],
+      "inventory_by_material": [],
+      "trial_balance": []
+    },
+    "1232": {
+      "company": {
+        "company_id": "9920dfac-c3cc-4cf4-8ffa-12642828ff77",
+        "code": "1232",
+        "name_en": "Native Minds",
+        "name_ar": "\u0646\u064a\u062a\u064a\u0641 \u0645\u0627\u064a\u0646\u062f"
+      },
+      "kpis": {
+        "total_projects": 0,
+        "active_projects": 0,
+        "total_contract_value": 0,
+        "total_planned_budget": 0,
+        "total_invoiced_revenue": 0,
+        "total_actual_cost": 0,
+        "total_po_amount": 0,
+        "cancelled_po_amount": 0,
+        "po_count": 0,
+        "trial_balance_debit": 0,
+        "trial_balance_credit": 0,
+        "trial_balance_balanced": true,
+        "ledger_revenue": 0.0,
+        "ledger_expenses": 0.0,
+        "ledger_net_income": 0.0,
+        "total_assets": 0.0,
+        "total_liabilities": 0.0,
+        "total_equity": 0.0,
+        "balance_sheet_balanced": true
+      },
+      "projects": [],
+      "purchase_orders": [],
+      "suppliers": [],
+      "inventory_by_movement_type": [],
+      "inventory_by_material": [],
+      "trial_balance": []
+    },
+    "ELF-2026-002": {
+      "company": {
+        "company_id": "cb391661-4ce1-4cb1-9731-67a217e87ee2",
+        "code": "ELF-2026-002",
+        "name_en": "Native Mind",
+        "name_ar": "\u0646\u064a\u062a\u064a\u0641 \u0645\u0627\u064a\u0646\u062f"
+      },
+      "kpis": {
+        "total_projects": 0,
+        "active_projects": 0,
+        "total_contract_value": 0,
+        "total_planned_budget": 0,
+        "total_invoiced_revenue": 0,
+        "total_actual_cost": 0,
+        "total_po_amount": 0,
+        "cancelled_po_amount": 0,
+        "po_count": 0,
+        "trial_balance_debit": 0,
+        "trial_balance_credit": 0,
+        "trial_balance_balanced": true,
+        "ledger_revenue": 0.0,
+        "ledger_expenses": 0.0,
+        "ledger_net_income": 0.0,
+        "total_assets": 0.0,
+        "total_liabilities": 0.0,
+        "total_equity": 0.0,
+        "balance_sheet_balanced": true
+      },
+      "projects": [],
+      "purchase_orders": [],
+      "suppliers": [],
+      "inventory_by_movement_type": [],
+      "inventory_by_material": [],
+      "trial_balance": []
+    },
+    "ELFARIDA-DEMO": {
+      "company": {
+        "company_id": "612cc19d-8924-4efb-a375-318762209720",
+        "code": "ELFARIDA-DEMO",
+        "name_en": "EL FARIDA DEMO COMPANY",
+        "name_ar": "\u0634\u0631\u0643\u0629 \u0627\u0644\u0641\u0631\u064a\u062f\u0629 \u0627\u0644\u062a\u062c\u0631\u064a\u0628\u064a\u0629 \u0644\u0644\u0645\u0642\u0627\u0648\u0644\u0627\u062a \u0648\u0627\u0644\u062a\u0637\u0648\u064a\u0631 \u0627\u0644\u0639\u0642\u0627\u0631\u064a"
+      },
+      "kpis": {
+        "total_projects": 9,
+        "active_projects": 5,
+        "total_contract_value": 16361172.03,
+        "total_planned_budget": 316700000.0,
+        "total_invoiced_revenue": 8721000.0,
+        "total_actual_cost": 1006615.0,
+        "total_po_amount": 579750.0,
+        "cancelled_po_amount": 59000.0,
+        "po_count": 5,
+        "trial_balance_debit": 12962100.0,
+        "trial_balance_credit": 12962100.0,
+        "trial_balance_balanced": true,
+        "ledger_revenue": 0.0,
+        "ledger_expenses": 42000.0,
+        "ledger_net_income": -42000.0,
+        "total_assets": 12708000.0,
+        "total_liabilities": 0.0,
+        "total_equity": 12750000.0,
+        "balance_sheet_balanced": true
+      },
+      "projects": [
+        {
+          "project_id": "06305180-2f2d-4b25-9fda-24f3acb96aec",
+          "company_id": "612cc19d-8924-4efb-a375-318762209720",
+          "project_code": "PRJ-D005",
+          "project_name": "Al-Ahram Cold Storage Facility",
+          "activity": "contracting",
+          "status": "on_hold",
+          "currency_code": "EGP",
+          "contract_value": 10944000.0,
+          "planned_budget": 9600000.0,
+          "invoiced_revenue": 0.0,
+          "billed_costs": 0.0,
+          "direct_expenses": 0.0,
+          "material_consumed_cost": 0.0,
+          "actual_cost": 0.0,
+          "budget_variance": 9600000.0,
+          "gross_profit": 0.0,
+          "progress_percent": 25.0
+        },
+        {
+          "project_id": "e3cadd4b-8f8d-4772-95ee-fb50ac6dfde5",
+          "company_id": "612cc19d-8924-4efb-a375-318762209720",
+          "project_code": "PRJ-D006",
+          "project_name": "Capital Tech Office Fit-Out",
+          "activity": "contracting",
+          "status": "in_progress",
+          "currency_code": "EGP",
+          "contract_value": 1480465.81,
+          "planned_budget": 7200000.0,
+          "invoiced_revenue": 1083000.0,
+          "billed_costs": 0.0,
+          "direct_expenses": 0.0,
+          "material_consumed_cost": 0.0,
+          "actual_cost": 0.0,
+          "budget_variance": 7200000.0,
+          "gross_profit": 1083000.0,
+          "progress_percent": 68.0
+        },
+        {
+          "project_id": "2a851ae0-b640-4515-a727-c904a2a20d23",
+          "company_id": "612cc19d-8924-4efb-a375-318762209720",
+          "project_code": "PRJ-D001",
+          "project_name": "Nile Logistics Warehouse Expansion",
+          "activity": "contracting",
+          "status": "in_progress",
+          "currency_code": "EGP",
+          "contract_value": 1362620.75,
+          "planned_budget": 15500000.0,
+          "invoiced_revenue": 2280000.0,
+          "billed_costs": 661200.0,
+          "direct_expenses": 39900.0,
+          "material_consumed_cost": 161875.0,
+          "actual_cost": 862975.0,
+          "budget_variance": 14637025.0,
+          "gross_profit": 1417025.0,
+          "progress_percent": 55.0
+        },
+        {
+          "project_id": "9f8245b9-2cc3-486a-806a-fd1aaa53d635",
+          "company_id": "612cc19d-8924-4efb-a375-318762209720",
+          "project_code": "PRJ-D002",
+          "project_name": "Delta Medical Center Wing B",
+          "activity": "contracting",
+          "status": "in_progress",
+          "currency_code": "EGP",
+          "contract_value": 1358545.1,
+          "planned_budget": 24000000.0,
+          "invoiced_revenue": 3990000.0,
+          "billed_costs": 143640.0,
+          "direct_expenses": 0.0,
+          "material_consumed_cost": 0.0,
+          "actual_cost": 143640.0,
+          "budget_variance": 23856360.0,
+          "gross_profit": 3846360.0,
+          "progress_percent": 40.0
+        },
+        {
+          "project_id": "6368882e-fa5a-4753-8ec1-9c21c8974216",
+          "company_id": "612cc19d-8924-4efb-a375-318762209720",
+          "project_code": "PRJ-D003",
+          "project_name": "Villa Khalil Turnkey Finishing",
+          "activity": "contracting",
+          "status": "completed",
+          "currency_code": "EGP",
+          "contract_value": 1215540.37,
+          "planned_budget": 4800000.0,
+          "invoiced_revenue": 1368000.0,
+          "billed_costs": 0.0,
+          "direct_expenses": 0.0,
+          "material_consumed_cost": 0.0,
+          "actual_cost": 0.0,
+          "budget_variance": 4800000.0,
+          "gross_profit": 1368000.0,
+          "progress_percent": 100.0
+        },
+        {
+          "project_id": "5842463d-7703-4c2d-93ca-7dcf5ac2bd8c",
+          "company_id": "612cc19d-8924-4efb-a375-318762209720",
+          "project_code": "DEV-D001",
+          "project_name": "El Farida Gardens Compound",
+          "activity": "development",
+          "status": "in_progress",
+          "currency_code": "EGP",
+          "contract_value": 0.0,
+          "planned_budget": 120000000.0,
+          "invoiced_revenue": 0.0,
+          "billed_costs": 0.0,
+          "direct_expenses": 0.0,
+          "material_consumed_cost": 0.0,
+          "actual_cost": 0.0,
+          "budget_variance": 120000000.0,
+          "gross_profit": 0.0,
+          "progress_percent": 35.0
+        },
+        {
+          "project_id": "f56ce90b-2d05-4cf9-834c-5e6cf1faffc2",
+          "company_id": "612cc19d-8924-4efb-a375-318762209720",
+          "project_code": "DEV-D002",
+          "project_name": "Nile View Residences Tower",
+          "activity": "development",
+          "status": "in_progress",
+          "currency_code": "EGP",
+          "contract_value": 0.0,
+          "planned_budget": 120000000.0,
+          "invoiced_revenue": 0.0,
+          "billed_costs": 0.0,
+          "direct_expenses": 0.0,
+          "material_consumed_cost": 0.0,
+          "actual_cost": 0.0,
+          "budget_variance": 120000000.0,
+          "gross_profit": 0.0,
+          "progress_percent": 35.0
+        },
+        {
+          "project_id": "5f1954b6-75fe-44b3-a6a7-0d8243906cf5",
+          "company_id": "612cc19d-8924-4efb-a375-318762209720",
+          "project_code": "PRJ-D004",
+          "project_name": "Pyramids Boutique Hotel Renovation",
+          "activity": "contracting",
+          "status": "planned",
+          "currency_code": "EGP",
+          "contract_value": 0.0,
+          "planned_budget": 12500000.0,
+          "invoiced_revenue": 0.0,
+          "billed_costs": 0.0,
+          "direct_expenses": 0.0,
+          "material_consumed_cost": 0.0,
+          "actual_cost": 0.0,
+          "budget_variance": 12500000.0,
+          "gross_profit": 0.0,
+          "progress_percent": 0.0
+        },
+        {
+          "project_id": "ce42cc08-1446-415f-bf33-dc0bed80d9aa",
+          "company_id": "612cc19d-8924-4efb-a375-318762209720",
+          "project_code": "PRJ-D007",
+          "project_name": "San Stefano Retail Fa\u00e7ade Upgrade",
+          "activity": "contracting",
+          "status": "cancelled",
+          "currency_code": "EGP",
+          "contract_value": 0.0,
+          "planned_budget": 3100000.0,
+          "invoiced_revenue": 0.0,
+          "billed_costs": 0.0,
+          "direct_expenses": 0.0,
+          "material_consumed_cost": 0.0,
+          "actual_cost": 0.0,
+          "budget_variance": 3100000.0,
+          "gross_profit": 0.0,
+          "progress_percent": 0.0
+        }
+      ],
+      "purchase_orders": [
+        {
+          "po_id": "7a8c3445-561a-4b69-93e1-61064dcc513b",
+          "company_id": "612cc19d-8924-4efb-a375-318762209720",
+          "po_number": "PO-000001",
+          "supplier_id": "1224aa9b-cd35-455f-b646-4a64e09663df",
+          "supplier_name": "Suez Cement Group",
+          "project_id": "2a851ae0-b640-4515-a727-c904a2a20d23",
+          "project_code": "PRJ-D001",
+          "order_date": "2026-12-10",
+          "currency_code": "EGP",
+          "status": "received",
+          "total_amount": 31000.0,
+          "ordered_qty": 200.0,
+          "received_qty": 200.0,
+          "fulfillment_pct": 100.0
+        },
+        {
+          "po_id": "ebee66bf-5495-4409-a2e4-370d8426144f",
+          "company_id": "612cc19d-8924-4efb-a375-318762209720",
+          "po_number": "PO-000002",
+          "supplier_id": "8850fab7-7d41-4349-8f36-6174e54e6d6c",
+          "supplier_name": "Ezz Steel Distribution",
+          "project_id": "2a851ae0-b640-4515-a727-c904a2a20d23",
+          "project_code": "PRJ-D001",
+          "order_date": "2026-12-10",
+          "currency_code": "EGP",
+          "status": "partially_received",
+          "total_amount": 395000.0,
+          "ordered_qty": 10.0,
+          "received_qty": 6.0,
+          "fulfillment_pct": 60.0
+        },
+        {
+          "po_id": "23ae4eb1-115d-4947-b251-635595ecab56",
+          "company_id": "612cc19d-8924-4efb-a375-318762209720",
+          "po_number": "PO-000003",
+          "supplier_id": "87d8986a-6c12-40fd-85ff-4e0088055ddb",
+          "supplier_name": "Cleopatra Ceramics Trading",
+          "project_id": "9f8245b9-2cc3-486a-806a-fd1aaa53d635",
+          "project_code": "PRJ-D002",
+          "order_date": "2026-12-10",
+          "currency_code": "EGP",
+          "status": "approved",
+          "total_amount": 126000.0,
+          "ordered_qty": 300.0,
+          "received_qty": 0.0,
+          "fulfillment_pct": 0.0
+        },
+        {
+          "po_id": "abf34f19-e6fb-4115-9c42-3d3d5cb58c0e",
+          "company_id": "612cc19d-8924-4efb-a375-318762209720",
+          "po_number": "PO-000004",
+          "supplier_id": "f705d9b4-70a0-4048-90a4-f8685cb2c917",
+          "supplier_name": "Jotun Egypt Paints",
+          "project_id": "e3cadd4b-8f8d-4772-95ee-fb50ac6dfde5",
+          "project_code": "PRJ-D006",
+          "order_date": "2026-12-10",
+          "currency_code": "EGP",
+          "status": "draft",
+          "total_amount": 27750.0,
+          "ordered_qty": 150.0,
+          "received_qty": 0.0,
+          "fulfillment_pct": 0.0
+        },
+        {
+          "po_id": "4fa46a32-2a24-46b7-a6f9-ccd2fe68ae30",
+          "company_id": "612cc19d-8924-4efb-a375-318762209720",
+          "po_number": "PO-000005",
+          "supplier_id": "4bf464b0-bdab-41d7-ad1a-7053b474e54e",
+          "supplier_name": "Elsewedy Cables Supply",
+          "project_id": "9f8245b9-2cc3-486a-806a-fd1aaa53d635",
+          "project_code": "PRJ-D002",
+          "order_date": "2026-12-10",
+          "currency_code": "EGP",
+          "status": "cancelled",
+          "total_amount": 59000.0,
+          "ordered_qty": 20.0,
+          "received_qty": 0.0,
+          "fulfillment_pct": 0.0
+        }
+      ],
+      "suppliers": [
+        {
+          "supplier_name": "Ezz Steel Distribution",
+          "currency_code": "EGP",
+          "po_count": 1,
+          "active_amount": 395000.0,
+          "cancelled_amount": 0.0
+        },
+        {
+          "supplier_name": "Cleopatra Ceramics Trading",
+          "currency_code": "EGP",
+          "po_count": 1,
+          "active_amount": 126000.0,
+          "cancelled_amount": 0.0
+        },
+        {
+          "supplier_name": "Suez Cement Group",
+          "currency_code": "EGP",
+          "po_count": 1,
+          "active_amount": 31000.0,
+          "cancelled_amount": 0.0
+        },
+        {
+          "supplier_name": "Jotun Egypt Paints",
+          "currency_code": "EGP",
+          "po_count": 1,
+          "active_amount": 27750.0,
+          "cancelled_amount": 0.0
+        },
+        {
+          "supplier_name": "Elsewedy Cables Supply",
+          "currency_code": "EGP",
+          "po_count": 1,
+          "active_amount": 0.0,
+          "cancelled_amount": 59000.0
+        }
+      ],
+      "inventory_by_movement_type": [
+        {
+          "movement_type": "adjustment_out",
+          "count": 1,
+          "total_cost": 384.0
+        },
+        {
+          "movement_type": "issue",
+          "count": 2,
+          "total_cost": 161875.0
+        },
+        {
+          "movement_type": "receipt",
+          "count": 11,
+          "total_cost": 2215075.0
+        },
+        {
+          "movement_type": "transfer_in",
+          "count": 1,
+          "total_cost": 23250.0
+        },
+        {
+          "movement_type": "transfer_out",
+          "count": 1,
+          "total_cost": 23250.0
+        }
+      ],
+      "inventory_by_material": [
+        {
+          "material_code": "MAT-D002",
+          "currency_code": "EGP",
+          "movement_count": 3,
+          "total_qty": 38.0,
+          "total_cost": 1501000.0
+        },
+        {
+          "material_code": "MAT-D008",
+          "currency_code": "EGP",
+          "movement_count": 1,
+          "total_qty": 600.0,
+          "total_cost": 252000.0
+        },
+        {
+          "material_code": "MAT-D001",
+          "currency_code": "EGP",
+          "movement_count": 5,
+          "total_qty": 1325.0,
+          "total_cost": 205375.0
+        },
+        {
+          "material_code": "MAT-D003",
+          "currency_code": "EGP",
+          "movement_count": 1,
+          "total_qty": 5.0,
+          "total_cost": 199000.0
+        },
+        {
+          "material_code": "MAT-D016",
+          "currency_code": "EGP",
+          "movement_count": 1,
+          "total_qty": 40.0,
+          "total_cost": 118000.0
+        },
+        {
+          "material_code": "MAT-D005",
+          "currency_code": "EGP",
+          "movement_count": 2,
+          "total_qty": 18120.0,
+          "total_cost": 57984.0
+        },
+        {
+          "material_code": "MAT-D019",
+          "currency_code": "EGP",
+          "movement_count": 1,
+          "total_qty": 60.0,
+          "total_cost": 53400.0
+        },
+        {
+          "material_code": "MAT-D014",
+          "currency_code": "EGP",
+          "movement_count": 1,
+          "total_qty": 250.0,
+          "total_cost": 28750.0
+        },
+        {
+          "material_code": "MAT-D010",
+          "currency_code": "EGP",
+          "movement_count": 1,
+          "total_qty": 45.0,
+          "total_cost": 8325.0
+        }
+      ],
+      "trial_balance": [
+        {
+          "account_code": "1110",
+          "account_name_en": "Bank Accounts",
+          "account_name_ar": "\u0627\u0644\u062d\u0633\u0627\u0628\u0627\u062a \u0627\u0644\u0628\u0646\u0643\u064a\u0629",
+          "account_category": "asset",
+          "total_debit": 12750000.0,
+          "total_credit": 42000.0,
+          "balance": 12708000.0
+        },
+        {
+          "account_code": "1200",
+          "account_name_en": "Accounts Receivable",
+          "account_name_ar": "\u0627\u0644\u0630\u0645\u0645 \u0627\u0644\u0645\u062f\u064a\u0646\u0629",
+          "account_category": "asset",
+          "total_debit": 100.0,
+          "total_credit": 100.0,
+          "balance": 0.0
+        },
+        {
+          "account_code": "2100",
+          "account_name_en": "Accounts Payable",
+          "account_name_ar": "\u0627\u0644\u0630\u0645\u0645 \u0627\u0644\u062f\u0627\u0626\u0646\u0629",
+          "account_category": "liability",
+          "total_debit": 85000.0,
+          "total_credit": 85000.0,
+          "balance": 0.0
+        },
+        {
+          "account_code": "3100",
+          "account_name_en": "Owner Capital",
+          "account_name_ar": "\u0631\u0623\u0633 \u0627\u0644\u0645\u0627\u0644",
+          "account_category": "equity",
+          "total_debit": 0.0,
+          "total_credit": 12750000.0,
+          "balance": 12750000.0
+        },
+        {
+          "account_code": "5100",
+          "account_name_en": "Direct Project Costs",
+          "account_name_ar": "\u062a\u0643\u0627\u0644\u064a\u0641 \u0627\u0644\u0645\u0634\u0627\u0631\u064a\u0639 \u0627\u0644\u0645\u0628\u0627\u0634\u0631\u0629",
+          "account_category": "expense",
+          "total_debit": 127000.0,
+          "total_credit": 85000.0,
+          "balance": 42000.0
+        }
+      ]
+    }
+  },
+  "pipeline_meta": {
+    "run_id": "bb245877-981b-4d3e-b5fe-065c8578ca3a",
+    "status": "success",
+    "dq_passed": true,
+    "total_checks": 54,
+    "passed_checks": 54,
+    "failed_checks": 0,
+    "reconciliation_ok": true,
+    "finished_at": "2026-12-31T16:01:25.681416+00:00",
+    "refresh_mode": "periodic_snapshot"
+  }
 }
