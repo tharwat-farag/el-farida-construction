@@ -1,0 +1,127 @@
+import React, { useCallback, useEffect, useState } from 'react';
+import {
+  ActivityIndicator,
+  FlatList,
+  RefreshControl,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
+
+import { AppHeader, EmptyState, ScreenContainer } from '../../../components';
+import { useTranslation } from '../../../hooks';
+import { financeService, type CustomerInvoiceDto } from '../../../services/api';
+import { theme } from '../../../theme';
+
+const CustomerInvoicesScreen = () => {
+  const { t } = useTranslation();
+  const [items, setItems] = useState<CustomerInvoiceDto[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const load = useCallback(async (isRefresh = false) => {
+    try {
+      if (isRefresh) {
+        setRefreshing(true);
+      } else {
+        setLoading(true);
+      }
+      setError(null);
+      setItems(await financeService.listInvoices());
+    } catch (e: unknown) {
+      setError(e instanceof Error ? e.message : t('financeModule.loadError'));
+    } finally {
+      setLoading(false);
+      setRefreshing(false);
+    }
+  }, [t]);
+
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  const handleApprove = async (id: string) => {
+    try {
+      setError(null);
+      await financeService.approveInvoice(id);
+      load(true);
+    } catch (e: unknown) {
+      setError(e instanceof Error ? e.message : t('financeModule.loadError'));
+    }
+  };
+
+  return (
+    <ScreenContainer>
+      <AppHeader title={t('financeModule.invoices')} />
+      {loading ? (
+        <ActivityIndicator color={theme.colors.primary} style={styles.loader} />
+      ) : (
+        <FlatList
+          data={items}
+          keyExtractor={(item) => item.id}
+          contentContainerStyle={styles.list}
+          refreshControl={
+            <RefreshControl
+              refreshing={refreshing}
+              onRefresh={() => load(true)}
+              tintColor={theme.colors.primary}
+            />
+          }
+          ListEmptyComponent={
+            <EmptyState icon="receipt-outline" title={t('financeModule.invoices')} message={error ?? t('financeModule.empty')} />
+          }
+          renderItem={({ item }) => (
+            <View style={styles.card}>
+              <View style={styles.row}>
+                <Text style={styles.num}>{item.invoice_number}</Text>
+                <Text style={styles.status}>{item.status}</Text>
+              </View>
+              <Text style={styles.meta}>
+                {item.invoice_date} → {item.due_date}
+              </Text>
+              <View style={styles.row}>
+                <Text style={styles.amount}>
+                  {item.total_amount} {item.currency_code}
+                </Text>
+                {item.status === 'draft' && (
+                  <TouchableOpacity style={styles.btn} onPress={() => handleApprove(item.id)}>
+                    <Text style={styles.btnText}>{t('financeModule.approve')}</Text>
+                  </TouchableOpacity>
+                )}
+              </View>
+            </View>
+          )}
+        />
+      )}
+    </ScreenContainer>
+  );
+};
+
+const styles = StyleSheet.create({
+  loader: { marginTop: theme.spacing.xl },
+  list: { padding: theme.spacing.md, gap: theme.spacing.sm, flexGrow: 1 },
+  card: {
+    backgroundColor: theme.colors.surface,
+    borderRadius: theme.radius.md,
+    padding: theme.spacing.md,
+    borderWidth: 1,
+    borderColor: theme.colors.border,
+    gap: 6,
+  },
+  row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  num: { color: theme.colors.primary, fontWeight: '700' },
+  status: { color: theme.colors.textSecondary, fontSize: 12, textTransform: 'uppercase' },
+  meta: { color: theme.colors.textMuted, fontSize: 12 },
+  amount: { color: theme.colors.textPrimary, fontWeight: '700', fontSize: 15 },
+  btn: {
+    backgroundColor: theme.colors.primary,
+    borderRadius: theme.radius.sm,
+    paddingHorizontal: theme.spacing.md,
+    paddingVertical: 6,
+  },
+  btnText: { color: theme.colors.background, fontWeight: '700', fontSize: 12 },
+});
+
+export default CustomerInvoicesScreen;
