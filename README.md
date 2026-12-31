@@ -6,6 +6,8 @@
 
 **Bilingual Construction & Real Estate ERP Platform with an Isolated Medallion Data Engineering Pipeline and Executive Analytics Dashboard**
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Vercel-19B5A5?style=flat-square&logo=vercel&logoColor=white)](https://el-farida-construction.vercel.app)
+[![GitHub](https://img.shields.io/badge/Source_Code-GitHub-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/tharwat-farag/el-farida-construction)
 [![React Native](https://img.shields.io/badge/React_Native-0.89.1-61DAFB?style=flat-square&logo=react&logoColor=white)](https://reactnative.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-Python_3.13-009688?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
@@ -14,18 +16,25 @@
 [![Docker](https://img.shields.io/badge/Docker-Production_Hardened-2496ED?style=flat-square&logo=docker&logoColor=white)](https://www.docker.com/)
 [![Alembic](https://img.shields.io/badge/Alembic-0001–0016-19B5A5?style=flat-square)](https://alembic.sqlalchemy.org/)
 
+[**Live Dashboard (Vercel)**](https://el-farida-construction.vercel.app) · [**Source Code (GitHub)**](https://github.com/tharwat-farag/el-farida-construction)
+
 [Architecture](#system-architecture) · [Screenshots](#screenshots) · [Modules](#implemented-modules) · [Data Platform](#data-engineering-architecture) · [Security](#security--multi-tenant-design) · [Quickstart](#local-setup)
 
 </div>
 
 ---
 
+> **Live Intelligence Portal (Vercel):** [https://el-farida-construction.vercel.app](https://el-farida-construction.vercel.app)  
+> Read-only bilingual (**English / Arabic**, **LTR / RTL**) analytics portal powered by exported Gold star-schema snapshots (`periodic_snapshot` mode) — explore [Executive Overview](https://el-farida-construction.vercel.app/), [Projects](https://el-farida-construction.vercel.app/projects), [Finance](https://el-farida-construction.vercel.app/finance), [Procurement](https://el-farida-construction.vercel.app/procurement), [Inventory](https://el-farida-construction.vercel.app/inventory), [Data Platform Observability](https://el-farida-construction.vercel.app/data-platform), [Architecture](https://el-farida-construction.vercel.app/architecture), and [About](https://el-farida-construction.vercel.app/about).
+>
+> **Source Code (GitHub):** [https://github.com/tharwat-farag/el-farida-construction](https://github.com/tharwat-farag/el-farida-construction)
+
 ## Overview
 
 **EL FARIDA CONSTRUCTION (SiteLedger)** is a production-oriented, multi-company, multi-currency **Construction Contracting & Real Estate Development ERP** built to replace disconnected spreadsheets with one unified operational and analytical platform.
 
 - **Operational ERP:** Bilingual (**Arabic / English**, **RTL / LTR**) React Native mobile app connected to a secure FastAPI + PostgreSQL 16 backend covering the full construction lifecycle—from customers, BOQ estimation, and procurement to site execution, property sales, and double-entry accounting.
-- **Analytical Platform:** Strictly separated **Bronze → Silver → Gold** data pipeline reading PostgreSQL via `SET TRANSACTION READ ONLY` into an isolated dimensional star schema, surfaced through a read-only **Next.js 15** executive dashboard.
+- **Analytical Platform:** Strictly separated **Bronze → Silver → Gold** data pipeline reading PostgreSQL via `SET TRANSACTION READ ONLY` into an isolated dimensional star schema, surfaced through a **live read-only Next.js 15 Intelligence Portal** deployed on Vercel ([el-farida-construction.vercel.app](https://el-farida-construction.vercel.app)).
 
 ---
 
@@ -60,9 +69,11 @@
 | :---: | :---: | :---: |
 | <img src="docs/assets/screenshots/mobile/mobile-quotations-en.png" width="220" alt="Quotations EN" /> | <img src="docs/assets/screenshots/mobile/mobile-po-details-en.png" width="220" alt="PO Details EN" /> | <img src="docs/assets/screenshots/mobile/mobile-receive-po-en.png" width="220" alt="Receive PO EN" /> |
 
-### Next.js 15 Analytics Dashboard (Read-Only Gold Layer)
+### Next.js 15 Intelligence Portal (Read-Only Gold Layer)
 
-> Captured directly from the running **Next.js 15 Analytics Dashboard** backed by the real Gold layer snapshot exported from `ELFARIDA-DEMO`.
+> **Explore live:** [https://el-farida-construction.vercel.app](https://el-farida-construction.vercel.app) — bilingual EN/AR (LTR/RTL) portal with collapsible sidebar, mobile drawer, 8 routes (`/`, `/projects`, `/finance`, `/procurement`, `/inventory`, `/data-platform`, `/architecture`, `/about`), and `GET /api/analytics`.
+>
+> *Note: Screenshots below capture the underlying `ELFARIDA-DEMO` Gold analytics views exported from the pipeline.*
 
 | Executive Overview | Project Performance |
 | :---: | :---: |
@@ -113,7 +124,7 @@ Operational ERP workloads (read/write OLTP) and analytical workloads (read-only 
 | **Backend API** | FastAPI, Python `3.13`, SQLAlchemy `2`, Pydantic v2, Alembic `0001`–`0016`, `psycopg` v3, ReportLab, `arabic-reshaper`, `python-bidi`, Argon2id |
 | **Database** | PostgreSQL `16` (local Docker & managed **Neon PostgreSQL 16** with `sslmode=require`) |
 | **Data Engineering** | Python ETL (`data_platform/pipeline.py`), Bronze JSONL snapshots, Silver/Gold isolated SQLite warehouse (`dim_*` / `fact_*`), automated Data Quality checks |
-| **Analytics Dashboard** | Next.js `15` (App Router), React `19`, TypeScript `5.7`, read-only Gold JSON snapshot |
+| **Analytics Dashboard** | Next.js `15` (App Router), React `19`, TypeScript `5.7`, custom Dark Navy/Teal CSS & inline SVG charts, deployed on **Vercel** |
 | **Infrastructure & CI** | Docker, Docker Compose (`dev`, `prod`, `neon`), Nginx HTTPS/TLS reverse proxy, GitHub Actions (`backend-ci.yml`) |
 
 ---
@@ -128,7 +139,14 @@ Located in [`data_platform/`](data_platform/), the pipeline keeps analytical com
 4. **Gold (`6` `dim_*` + `4` `fact_*`):** Built exclusively via SQL from persisted `silver_*` tables (never raw Bronze dicts), plus `pipeline_runs` metadata table.
 5. **Data Quality Gate (`54` live checks):** PK/null/business-key validation across all `28` Silver & Gold tables, FK integrity across all `4` Gold facts, `Decimal` Source-to-Gold reconciliation (`< 0.01`, currency-separated), and freshness checks.
 6. **Orchestration & CI:** Safeguarded runner (`data_platform/runner.py`, `run_pipeline.ps1` / `run_pipeline.sh`) with atomic locking, stale-lock recovery, timeout, and transient-only retry, plus `.github/workflows/data-platform-ci.yml`.
-7. **Serving & Export:** Outputs multi-company `dashboard/src/data/gold_snapshot.json` (`periodic_snapshot` mode) consumed through `dashboard/src/lib/analytics.ts` and exposed at `GET /api/analytics?company=CODE` (KPI reference: [`docs/ANALYTICS_KPI_REFERENCE.md`](docs/ANALYTICS_KPI_REFERENCE.md)).
+7. **Serving & Observability Export:** Outputs multi-company `dashboard/src/data/gold_snapshot.json` (`periodic_snapshot` mode) exposed at `GET /api/analytics?company=CODE` (KPI reference: [`docs/ANALYTICS_KPI_REFERENCE.md`](docs/ANALYTICS_KPI_REFERENCE.md)), plus sanitized pipeline metadata exported read-only by `data_platform/export_observability.py` to `dashboard/src/data/observability_snapshot.json` for `/data-platform`.
+
+### Transparent Limitations
+
+- **Periodic Snapshots (Not Streaming/CDC):** The live dashboard serves batch-exported Gold snapshots (`periodic_snapshot`), not live database streaming or incremental CDC.
+- **Inventory Movements Only:** Inventory analytics represent cumulative stock movement counts and costs from `fact_inventory_movements` — not current on-hand stock balances or warehouse counts.
+- **Invoiced Revenue ≠ Cash Collected:** Financial summaries explicitly distinguish billed customer invoices from collected cash.
+- **Aggregate DQ Persistence:** `pipeline_runs` persists aggregate `54/54` DQ totals, exact `decimal.Decimal` reconciliation (`tolerance: 0.01`), and freshness — not individual passing check logs.
 
 ---
 
@@ -234,7 +252,7 @@ All populated `.env*` files, database dumps (`backups/`), and `android/app/debug
 
 ## Project Status & Deployment Notes
 
+- **Live Intelligence Portal (Vercel):** Deployed and reachable at [https://el-farida-construction.vercel.app](https://el-farida-construction.vercel.app) (`8` routes + `GET /api/analytics`, read-only periodic snapshots).
 - **Mobile ERP & Backend API:** Complete and verified locally (`main` at Alembic revision `0016_mr_po_conversion`).
 - **Neon PostgreSQL 16:** Backup restored and staging-verified (`117` tables, `511` FKs, `413` indexes, `8` triggers, `3` functions).
-- **Analytics Platform & Dashboard:** Operational end-to-end with verified read-only Gold snapshot.
-- **Public VPS Deployment:** Deferred until a VPS host, domain, and TLS certificates are provisioned. Release builds in `src/services/api/apiConfig.ts` intentionally fail closed (`''`) until the public HTTPS API URL is configured.
+- **Public Backend VPS Deployment:** Deferred until a VPS host, domain, and TLS certificates are provisioned. Release builds in `src/services/api/apiConfig.ts` intentionally fail closed (`''`) until the public HTTPS API URL is configured.
